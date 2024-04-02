@@ -16,7 +16,8 @@ namespace Arcade {
         LEFT,
         ESCAPE,
         SPACE,
-        ENTER
+        ENTER,
+        NONE
     };
 }
 

@@ -1,0 +1,36 @@
+/*
+** EPITECH PROJECT, 2024
+** Epitech OOP Module
+** File description:
+** Classe de gestion de la libraire SFML
+*/
+
+#ifndef SFML_HPP_
+#define SFML_HPP_
+#include "../include/IDisplay.hpp"
+#include <SFML/Window.hpp>
+#include <SFML/Graphics.hpp>
+#include <SFML/System.hpp>
+#include <map>
+
+namespace Arcade
+{
+    class Sfml : public IDisplay
+    {
+    public:
+        Sfml();
+        ~Sfml();
+        Input getKey();
+        void clear();
+        void print(IObjet);
+        void printText(Text);
+        void printSlide(Slide);
+    private:
+        sf::RenderWindow window {};
+        sf::Font font {};
+        std::map<std::string, sf::Texture> mapTexture;
+    };
+    extern "C" Sfml *entry_point();
+}
+
+#endif /* !SFML_HPP_ */

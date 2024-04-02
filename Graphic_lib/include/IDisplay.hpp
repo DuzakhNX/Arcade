@@ -7,14 +7,18 @@
 
 #ifndef IDISPLAY_HPP_
 #define IDISPLAY_HPP_
-#include "Input.hpp"
+#include "../../Include/Input.hpp"
+#include "../../Object/Include/IObjet.hpp"
+#include "../../Object/Include/Text.hpp"
+#include "../../Object/Include/Slide.hpp"
 
 namespace Arcade {
     class IDisplay {
         public:
             virtual ~IDisplay() = default;
             virtual Input getKey() = 0;
-            virtual void print() = 0;
+            virtual void print(IObjet) = 0;
+            virtual void clear() = 0;
         private:
     };
 }
