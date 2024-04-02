@@ -56,3 +56,30 @@ Input Sfml::getKey()
     }
     return input;
 }
+
+void Sfml::clear()
+{
+    window.clear(sf::Color::Black);
+}
+
+void Sfml::print(IObjet *objet)
+{
+    if (dynamic_cast<Text*>(objet) != nullptr)
+        printText(dynamic_cast<Text*>(objet));
+    else if (dynamic_cast<Slide*>(objet) != nullptr)
+        printSlide(dynamic_cast<Slide*>(objet));
+}
+
+void Sfml::printText(Text *tet)
+{
+    sf::Text text {};
+
+    text.setFont(this->font);
+    text.setString(tet->getText());
+    text.setPosition(tet->getPosition().first * 50, tet->getPosition().second * 50);
+    text.setCharacterSize(30);
+    text.setFillColor(sf::Color::Yellow);
+
+    window.draw(text);
+}
+

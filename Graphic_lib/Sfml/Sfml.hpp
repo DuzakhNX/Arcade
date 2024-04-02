@@ -22,9 +22,9 @@ namespace Arcade
         ~Sfml();
         Input getKey();
         void clear();
-        void print(IObjet);
-        void printText(Text);
-        void printSlide(Slide);
+        void print(IObjet *);
+        void printText(Text *);
+        void printSlide(Slide *);
     private:
         sf::RenderWindow window {};
         sf::Font font {};
