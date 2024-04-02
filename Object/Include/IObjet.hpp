@@ -7,15 +7,13 @@
 
 #ifndef IOBJET_HPP_
 #define IOBJET_HPP_
+#include "../Include/Color.hpp"
 
 namespace Arcade {
     class IObjet {
         public:
             virtual ~IObjet() = default;
         private:
-    };
-    enum Color {
-        WHITE
     };
 }
 
