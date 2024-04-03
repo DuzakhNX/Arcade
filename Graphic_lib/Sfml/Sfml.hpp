@@ -24,11 +24,11 @@ namespace Arcade
         void clear();
         void print(IObjet *);
         void printText(Text *);
-        void printSlide(Slide *);
+        void printSprite(Sprite *);
     private:
         sf::RenderWindow window {};
         sf::Font font {};
-        std::map<std::string, sf::Texture> mapTexture;
+        std::map<std::string, sf::Texture *> mapTexture;
     };
     extern "C" Sfml *entry_point();
 }

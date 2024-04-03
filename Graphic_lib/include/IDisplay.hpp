@@ -10,7 +10,7 @@
 #include "../../Include/Input.hpp"
 #include "../../Object/Include/IObjet.hpp"
 #include "../../Object/Include/Text.hpp"
-#include "../../Object/Include/Slide.hpp"
+#include "../../Object/Include/Sprite.hpp"
 
 namespace Arcade {
     class IDisplay {

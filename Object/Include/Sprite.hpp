@@ -12,11 +12,11 @@
 
 namespace Arcade
 {
-    class Slide : public IObjet
+    class Sprite : public IObjet
     {
     public:
-        Slide(std::string, Color, float, float, int rotation = 0);
-        ~Slide() override = default;
+        Sprite(std::string, Color, float, float, int rotation = 0);
+        ~Sprite() override = default;
         std::string getPath() const;
         Color getColor() const;
         int getAngle() const;

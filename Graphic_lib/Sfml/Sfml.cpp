@@ -8,13 +8,18 @@
 #include "../../Graphic_lib/Sfml/Sfml.hpp"
 using namespace Arcade;
 
+extern "C" Sfml *entry_point()
+{
+    return new Sfml;
+}
+
 Sfml::Sfml()
 {
     window.create(sf::VideoMode(1000, 800), "Arcade - SFML");
     window.setFramerateLimit(60);
     window.setKeyRepeatEnabled(true);
     if (!font.loadFromFile("assets/font/ARCADE_N.TTF"))
-        throw "Failed to load font";
+        throw "Fail loading font";
 }
 
 Sfml::~Sfml()
@@ -66,20 +71,34 @@ void Sfml::print(IObjet *objet)
 {
     if (dynamic_cast<Text*>(objet) != nullptr)
         printText(dynamic_cast<Text*>(objet));
-    else if (dynamic_cast<Slide*>(objet) != nullptr)
-        printSlide(dynamic_cast<Slide*>(objet));
+    else if (dynamic_cast<Sprite*>(objet) != nullptr)
+        printSprite(dynamic_cast<Sprite*>(objet));
 }
 
 void Sfml::printText(Text *tet)
 {
     sf::Text text {};
 
-    text.setFont(this->font);
+    text.setCharacterSize(25);
     text.setString(tet->getText());
-    text.setPosition(tet->getPosition().first * 50, tet->getPosition().second * 50);
-    text.setCharacterSize(30);
+    text.setPosition(tet->getPosition().first,
+                    tet->getPosition().second);
+    text.setFont(this->font);
     text.setFillColor(sf::Color::Yellow);
-
     window.draw(text);
 }
 
+void Sfml::printSprite(Sprite *slide)
+{
+    if (mapTexture.find(slide->getPath()) == mapTexture.end()) {
+        mapTexture[slide->getPath()] = (sf::Texture*){};
+        if (!mapTexture[slide->getPath()]->loadFromFile(slide->getPath()))
+            throw "Texture doesn't exist";
+    }
+    sf::Sprite sprite(*mapTexture[slide->getPath()]);
+    sprite.setPosition((slide->getPosition().first),
+                        (slide->getPosition().second));
+    sprite.setOrigin(0, 0);
+    sprite.setRotation(slide->getAngle());
+    window.draw(sprite);
+}
