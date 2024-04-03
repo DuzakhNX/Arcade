@@ -14,26 +14,30 @@
 #include <SDL2/SDL.h>
 #include "../include/IDisplay.hpp"
 
-namespace Arcade {
-    class Sdl {
-        public:
-            Sdl();
-            ~Sdl();
-            Input getKey();
-            void clear();
-            void print(IObjet *);
-            void printText(Text *);
-            void printSprite(Sprite *);
-        private:
-            SDL_Window *window;
-            SDL_Renderer *renderer;
-            TTF_Font *font;
-            struct texture {
-                SDL_Rect rect;
-                SDL_Point point;
-                SDL_Texture *texure;
-            };
-            std::map<std::string, texture*> mapTexture;
+namespace Arcade
+{
+    class Sdl : public IDisplay
+    {
+    public:
+        Sdl();
+        ~Sdl();
+        Input getKey();
+        void clear();
+        void print(IObjet *);
+        void printText(Text *);
+        void printSprite(Sprite *);
+
+    private:
+        SDL_Window *window;
+        SDL_Renderer *renderer;
+        TTF_Font *font;
+        struct texture
+        {
+            SDL_Rect rect;
+            SDL_Point point;
+            SDL_Texture *texure;
+        };
+        std::map<std::string, texture *> mapTexture;
     };
     extern "C" Sdl *entry_point();
 }

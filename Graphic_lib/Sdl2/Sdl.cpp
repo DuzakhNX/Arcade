@@ -5,7 +5,7 @@
 ** Classe de gestions de la librairie SDL
 */
 
-#include "Sdl.hpp"
+#include "../../Graphic_lib/Sdl2/Sdl.hpp"
 using namespace Arcade;
 
 extern "C" Sdl *Arcade::entry_point()
