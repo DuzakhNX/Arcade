@@ -8,16 +8,16 @@
 #include "../../Graphic_lib/Sfml/Sfml.hpp"
 using namespace Arcade;
 
-extern "C" Sfml *entry_point()
+extern "C" Sfml *Arcade::entry_point()
 {
     return new Sfml;
 }
 
 Sfml::Sfml()
 {
-    window.create(sf::VideoMode(1000, 800), "Arcade - SFML");
-    window.setFramerateLimit(60);
+    window.create(sf::VideoMode(1000, 800), "MyArcade");
     window.setKeyRepeatEnabled(true);
+    window.setFramerateLimit(60);
     if (!font.loadFromFile("assets/font/ARCADE_N.TTF"))
         throw "Fail loading font";
 }
