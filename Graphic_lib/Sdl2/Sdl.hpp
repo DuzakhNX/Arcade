@@ -28,7 +28,12 @@ namespace Arcade {
             SDL_Window *window;
             SDL_Renderer *renderer;
             TTF_Font *font;
-            std::map<std::string, SDL_Texture*> mapTexture;
+            struct texture {
+                SDL_Rect rect;
+                SDL_Point point;
+                SDL_Texture *texure;
+            };
+            std::map<std::string, texture*> mapTexture;
     };
     extern "C" Sdl *entry_point();
 }
