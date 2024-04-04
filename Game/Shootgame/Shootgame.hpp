@@ -8,6 +8,10 @@
 #ifndef SHOOTGAME_HPP_
 #define SHOOTGAME_HPP_
 
+#include <iostream>
+#include <algorithm>
+#include <vector>
+
 class Shootgame {
     public:
         Shootgame(int w, int h);
