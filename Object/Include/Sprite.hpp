@@ -15,13 +15,13 @@ namespace Arcade
     class Sprite : public IObjet
     {
     public:
-        Sprite(std::string, Color, float, float, int rotation = 0);
+        Sprite(std::string, Color, float, float, char, int rotation = 0);
         ~Sprite() override = default;
         std::string getPath() const;
         Color getColor() const;
         int getAngle() const;
         std::pair<float, float> getPosition() const;
-
+        char symbole;
     private:
         std::pair<float, float> slide_position;
         Color slide_color;

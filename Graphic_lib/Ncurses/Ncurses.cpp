@@ -55,3 +55,34 @@ void Ncurses::clear()
     wclear(stdscr);
 }
 
+void Ncurses::print(IObjet *objet)
+{
+    if (dynamic_cast<Text *>(objet) != nullptr)
+        printText(dynamic_cast<Text *>(objet));
+    else if (dynamic_cast<Sprite *>(objet) != nullptr)
+        printSprite(dynamic_cast<Sprite *>(objet));
+}
+
+void Ncurses::printSprite(Sprite *sprite)
+{
+    char sym[2] = {static_cast<char>(sprite->symbole), '\0'};
+
+    if (has_colors()) {
+        attron(COLOR_PAIR(1));
+        mvprintw(sprite->getPosition().second, sprite->getPosition().first, sym);
+        attroff(COLOR_PAIR(1));
+    } else {
+        mvprintw(sprite->getPosition().second, sprite->getPosition().first, sym);
+    }
+}
+
+void Ncurses::printText(Text *tet)
+{
+    if (has_colors()) {
+        attron(COLOR_PAIR(1));
+        mvprintw(tet->getPosition().second, tet->getPosition().first, tet->getText().c_str());
+        attroff(COLOR_PAIR(1));
+    } else {
+        mvprintw(tet->getPosition().second, tet->getPosition().first, tet->getText().c_str());
+    }
+}

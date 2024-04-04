@@ -8,11 +8,12 @@
 #include "../Object/Include/Sprite.hpp"
 using namespace Arcade;
 
-Sprite::Sprite(std::string path, Color sli_color, float x, float y, int rotat)
+Sprite::Sprite(std::string path, Color sli_color, float x, float y, char sym, int rotat)
 {
     this->slide_path = path;
     this->slide_angle = rotat;
     this->slide_color = sli_color;
+    this->symbole = sym;
     this->slide_position = std::make_pair(x, y);
 }
 
