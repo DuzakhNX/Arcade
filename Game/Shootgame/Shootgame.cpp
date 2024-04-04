@@ -80,3 +80,8 @@ void Shootgame::move_player(int direction)
         if (position_x < width - 1) position_x++;
     }
 }
+
+void Shootgame::make_shoot()
+{
+    bullets.push_back(std::make_pair(position_x, position_y));
+}
