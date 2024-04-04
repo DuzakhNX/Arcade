@@ -18,6 +18,7 @@ class Shootgame {
     private:
         int width, height;
         int position_x, position_y;
+        std::vector<std::pair<int, int>> targets;
 };
 
 #endif /* !SHOOTGAME_HPP_ */
