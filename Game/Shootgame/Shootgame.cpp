@@ -42,6 +42,12 @@ void shootgame:update()
             if (bullet.first == target.first && bullet.second == target.second) {
                 target.first = '-';
                 target.second = '-';
+                for (auto itb = bullets.begin(); itb != bullets.end(); itb++) {
+                    if (*itb == bullet) {
+                    bullets.erase(itb);
+                    break;
+                    }
+                }
                 break;
             }
         }
