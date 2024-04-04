@@ -85,3 +85,9 @@ void Shootgame::make_shoot()
 {
     bullets.push_back(std::make_pair(position_x, position_y));
 }
+
+void Shootgame::end_game()
+{
+    std::cout << "GAME OVER!" << std::endl;
+    exit(0);
+}

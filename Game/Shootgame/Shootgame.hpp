@@ -20,6 +20,7 @@ class Shootgame {
         void update();
         void move_player(int direction);
         void make_shoot();
+        void end_game();
 
     private:
         int width, height;
