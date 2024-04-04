@@ -23,10 +23,10 @@ void Shootgame::create_targets()
 {
     srand(time(NULL));
     for (int i = 0; i < 5; i++)
-        targets.push_back(std::make_pair(rand() % (width - 1), rand % (position_y - 5)));
+        targets.push_back(std::make_pair(rand() % (width - 1), rand() % (position_y - 5)));
 }
 
-void shootgame:update()
+void Shootgame::update()
 {
     auto it = targets.begin();
     auto itb = bullets.begin();
