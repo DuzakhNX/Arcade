@@ -59,4 +59,10 @@ void shootgame:update()
         else
             it++;
     }
+    while (itb != bullets.end()) {
+        if (itb->second >= height)
+            itb = bullets.erase(itb);
+        else
+            itb++;
+    }
 }
