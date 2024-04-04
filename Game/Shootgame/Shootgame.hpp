@@ -21,6 +21,8 @@ class Shootgame {
         void move_player(int direction);
         void make_shoot();
         void end_game();
+        int getposition_x() const;
+        int getposition_y() const;
 
     private:
         int width, height;

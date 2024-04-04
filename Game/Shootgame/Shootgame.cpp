@@ -91,3 +91,13 @@ void Shootgame::end_game()
     std::cout << "GAME OVER!" << std::endl;
     exit(0);
 }
+
+int Shootgame::getposition_x() const
+{
+    return position_x;
+}
+
+int Shootgame::getposition_y() const
+{
+    return position_y;
+}
