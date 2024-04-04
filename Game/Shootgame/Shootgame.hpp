@@ -17,7 +17,7 @@ class Shootgame {
         Shootgame(int w, int h);
         ~Shootgame();
         void create_targets();
-
+        void update();
 
     private:
         int width, height;

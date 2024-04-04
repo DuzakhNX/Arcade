@@ -25,3 +25,20 @@ void Shootgame::create_targets()
     for (int i = 0; i < 5; i++)
         targets.push_back(std::make_pair(rand() % (width - 1), rand % (position_y - 5)));
 }
+
+void shootgame:update()
+{
+    auto it = targets.begin();
+
+    for (auto &target : targets) {
+        target.second++;
+        if (target.first == position_x && target.second == position_y)
+            end_game();
+    }
+    while (it != targets.end()) {
+        if (it->second >= height)
+            it = targets.erase(it);
+        else
+            it++;
+    }
+}
