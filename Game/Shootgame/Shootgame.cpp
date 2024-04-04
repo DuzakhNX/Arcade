@@ -30,6 +30,10 @@ void shootgame:update()
 {
     auto it = targets.begin();
     auto itb = bullets.begin();
+    const int nb_targets = 5;
+    
+    if (targets.size() < nb_targets)
+        create_targets();
 
     for (auto &target : targets) {
         target.second++;
