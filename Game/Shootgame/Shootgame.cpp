@@ -1,0 +1,27 @@
+/*
+** EPITECH PROJECT, 2024
+** Shootgame.cpp
+** File description:
+** Shootgame functions file
+*/
+
+#include "Shootgame.hpp"
+
+Shootgame::Shootgame(int w, int h)
+{
+    width = w;
+    height = h;
+    position_x = w / 2;
+    position_y = h - 3;
+}
+
+Shootgame::~Shootgame()
+{
+}
+
+void Shootgame::create_targets()
+{
+    srand(time(NULL));
+    for (int i = 0; i < 5; i++)
+        targets.push_back(std::make_pair(rand() % (width - 1), rand % (position_y - 5)));
+}
