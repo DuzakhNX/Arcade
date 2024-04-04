@@ -35,6 +35,18 @@ void shootgame:update()
         if (target.first == position_x && target.second == position_y)
             end_game();
     }
+
+    for (auto &bullet : bullets) {
+        bullet.second--;
+        for (auto &target : targets) {
+            if (bullet.first == target.first && bullet.second == target.second) {
+                target.first = '-';
+                target.second = '-';
+                break;
+            }
+        }
+    }
+
     while (it != targets.end()) {
         if (it->second >= height)
             it = targets.erase(it);
