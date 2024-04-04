@@ -8,7 +8,6 @@
 #ifndef SDL_HPP_
 #define SDL_HPP_
 #include <SDL2/SDL_ttf.h>
-#include <SDL2/SDL_mixer.h>
 #include <SDL2/SDL_image.h>
 #include <map>
 #include <SDL2/SDL.h>
