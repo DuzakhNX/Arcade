@@ -53,7 +53,7 @@ Arcade::Core::Core(int ac, char **av)
             quit = true;
         graphic.getInstance()->clear();
         graphic.getInstance()->print(&text);
-        //graphic.getInstance()->print(&slide);
+        graphic.getInstance()->print(&slide);
         graphic.getInstance()->displaying();
     }
 }

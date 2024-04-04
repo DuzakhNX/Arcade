@@ -106,7 +106,6 @@ void Sdl::printText(Text *tet)
     SDL_QueryTexture(text->texure, NULL, NULL, &text->rect.w, &text->rect.h);
     text->rect.x = tet->getPosition().first;
     text->rect.y = tet->getPosition().second;
-    std::cout << text->rect.x << text->rect.y << std::endl;
     SDL_RenderCopy(renderer, text->texure, nullptr, &text->rect);
 }
 

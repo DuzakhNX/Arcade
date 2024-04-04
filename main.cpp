@@ -10,5 +10,8 @@ using namespace Arcade;
 
 int main(int ac, char **av)
 {
-    Core core(ac, av);
+    try {
+        Core core(ac, av);
+    }
+    catch (...) {}
 }
