@@ -8,6 +8,11 @@
 #include "../../Graphic_lib/Ncurses/Ncurses.hpp"
 using namespace Arcade;
 
+extern "C" Ncurses *Arcade::entry_point()
+{
+    return new Arcade::Ncurses;
+}
+
 Ncurses::Ncurses()
 {
     initscr();
@@ -23,6 +28,11 @@ Ncurses::Ncurses()
 Ncurses::~Ncurses()
 {
     endwin();
+}
+
+void Ncurses::clear()
+{
+    wclear(stdscr);
 }
 
 Input Ncurses::getKey()
@@ -48,11 +58,6 @@ Input Ncurses::getKey()
         c = getch();
     }
     return input;
-}
-
-void Ncurses::clear()
-{
-    wclear(stdscr);
 }
 
 void Ncurses::print(IObjet *objet)

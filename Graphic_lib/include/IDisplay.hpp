@@ -18,6 +18,8 @@ namespace Arcade {
             virtual ~IDisplay() = default;
             virtual Input getKey() = 0;
             virtual void print(IObjet *) = 0;
+            virtual void printText(Text *) = 0;
+            virtual void printSprite(Sprite *) = 0;
             virtual void clear() = 0;
         private:
     };
