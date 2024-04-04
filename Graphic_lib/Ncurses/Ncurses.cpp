@@ -6,6 +6,7 @@
 */
 
 #include "../../Graphic_lib/Ncurses/Ncurses.hpp"
+#include <cmath>
 using namespace Arcade;
 
 extern "C" Ncurses *Arcade::entry_point()
@@ -21,8 +22,8 @@ Ncurses::Ncurses()
     nodelay(stdscr, true);
     curs_set(FALSE);
     start_color();
-    init_pair(0, COLOR_BLACK, 0);
-    init_pair(1, COLOR_WHITE, 0);
+    init_pair(1, COLOR_WHITE, COLOR_BLACK);
+    init_pair(2, COLOR_GREEN, COLOR_BLACK);
 }
 
 Ncurses::~Ncurses()
@@ -71,23 +72,37 @@ void Ncurses::print(IObjet *objet)
 void Ncurses::printSprite(Sprite *sprite)
 {
     char sym[2] = {static_cast<char>(sprite->symbole), '\0'};
+    int y, x;
 
-    if (has_colors()) {
-        attron(COLOR_PAIR(1));
-        mvprintw(sprite->getPosition().second, sprite->getPosition().first, sym);
-        attroff(COLOR_PAIR(1));
+    getmaxyx(stdscr, y, x);
+    int text_x = round(sprite->getPosition().first * x) / 1000;
+    int text_y = round(sprite->getPosition().second * y) / 600;
+    if (has_colors() == true) {
+        attron(COLOR_PAIR(2));
+        mvprintw(text_y, text_x, sym);
+        attroff(COLOR_PAIR(2));
     } else {
-        mvprintw(sprite->getPosition().second, sprite->getPosition().first, sym);
+        mvprintw(text_y, text_x, sym);
     }
 }
 
 void Ncurses::printText(Text *tet)
 {
-    if (has_colors()) {
-        attron(COLOR_PAIR(1));
-        mvprintw(tet->getPosition().second, tet->getPosition().first, tet->getText().c_str());
-        attroff(COLOR_PAIR(1));
+    int y, x;
+
+    getmaxyx(stdscr, y, x);
+    int text_x = round(tet->getPosition().first * x) / 1000;
+    int text_y = round(tet->getPosition().second * y) / 600;
+    if (has_colors() == true) {
+        attron(COLOR_PAIR(2));
+        mvprintw(text_y, text_x, tet->getText().c_str());
+        attroff(COLOR_PAIR(2));
     } else {
-        mvprintw(tet->getPosition().second, tet->getPosition().first, tet->getText().c_str());
+        mvprintw(text_y, text_x, tet->getText().c_str());
     }
+}
+
+void Ncurses::displaying()
+{
+    wrefresh(stdscr);
 }

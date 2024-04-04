@@ -7,7 +7,7 @@
 
 #ifndef IOBJET_HPP_
 #define IOBJET_HPP_
-#include "../Include/Color.hpp"
+#include "../../Include/Color.hpp"
 
 namespace Arcade {
     class IObjet {

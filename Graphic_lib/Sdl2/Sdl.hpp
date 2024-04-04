@@ -25,6 +25,7 @@ namespace Arcade
         void print(IObjet *);
         void printText(Text *);
         void printSprite(Sprite *);
+        void displaying();
 
     private:
         SDL_Window *window;

@@ -21,6 +21,7 @@ namespace Arcade {
             virtual void printText(Text *) = 0;
             virtual void printSprite(Sprite *) = 0;
             virtual void clear() = 0;
+            virtual void displaying() = 0;
         private:
     };
 }

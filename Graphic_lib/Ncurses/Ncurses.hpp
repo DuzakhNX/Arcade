@@ -6,7 +6,7 @@
 */
 
 #ifndef NCURSES_HPP_
-#define NCURSES_HPP_ #include<SDL2 / SDL_ttf.h>
+#define NCURSES_HPP_ 
 #include <map>
 #include <iostream>
 #include <ncurses.h>
@@ -24,7 +24,9 @@ namespace Arcade
         void print(IObjet *);
         void printText(Text *);
         void printSprite(Sprite *);
+        void displaying();
     private:
+        WINDOW *window;// = newwin(height, width, start_y, start_x);
     };
     extern "C" Ncurses *entry_point();
 }

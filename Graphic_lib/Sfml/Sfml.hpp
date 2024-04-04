@@ -25,6 +25,8 @@ namespace Arcade
         void print(IObjet *);
         void printText(Text *);
         void printSprite(Sprite *);
+        void displaying();
+
     private:
         sf::RenderWindow window {};
         sf::Font font {};

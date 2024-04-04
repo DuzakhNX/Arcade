@@ -6,6 +6,7 @@
 */
 
 #include "../../Graphic_lib/Sdl2/Sdl.hpp"
+#include <iostream>
 using namespace Arcade;
 
 extern "C" Sdl *Arcade::entry_point()
@@ -97,12 +98,19 @@ void Sdl::printSprite(Sprite *sprite)
                      &mapTexture[sprite->getPath()]->point, static_cast<SDL_RendererFlip>(SDL_FLIP_NONE));
 }
 
+//Fonction a revoir; n'affiche pas les textes
 void Sdl::printText(Text *tet)
 {
     texture *text = new texture;
-    text->texure = SDL_CreateTextureFromSurface(renderer, TTF_RenderText_Solid(font, tet->getText().c_str(), {255, 0, 0, 0}));
+    text->texure = SDL_CreateTextureFromSurface(renderer, TTF_RenderText_Solid(font, tet->getText().c_str(), {255, 255, 0, 0}));
     SDL_QueryTexture(text->texure, NULL, NULL, &text->rect.w, &text->rect.h);
     text->rect.x = tet->getPosition().first;
     text->rect.y = tet->getPosition().second;
+    std::cout << text->rect.x << text->rect.y << std::endl;
     SDL_RenderCopy(renderer, text->texure, nullptr, &text->rect);
+}
+
+void Sdl::displaying()
+{
+    SDL_RenderPresent(renderer);
 }

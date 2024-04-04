@@ -8,7 +8,7 @@
 #ifndef SLIDE_HPP_
 #define SLIDE_HPP_
 #include <string>
-#include "../Object/Include/IObjet.hpp"
+#include "../../Object/Include/IObjet.hpp"
 
 namespace Arcade
 {
