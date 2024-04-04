@@ -23,6 +23,8 @@ class Shootgame {
         void end_game();
         int getposition_x() const;
         int getposition_y() const;
+        const std::vector<std::pair<int, int>> &gettargets() const;
+        const std::vector<std::pair<int, int>> &getbullets() const;
 
     private:
         int width, height;

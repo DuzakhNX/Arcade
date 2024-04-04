@@ -101,3 +101,13 @@ int Shootgame::getposition_y() const
 {
     return position_y;
 }
+
+const std::vector<std::pair<int, int>> &Shootgame::gettargets() const
+{
+    return targets;
+}
+
+const std::vector<std::pair<int, int>> &Shootgame::getbullets() const
+{
+    return bullets;
+}
