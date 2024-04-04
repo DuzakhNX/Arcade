@@ -18,6 +18,7 @@ all:
 	g++ -shared -o $(SFML) $(SFML_SRC) -g -fPIC -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 	g++ -shared -o $(NCURSES) $(NCURSES_SRC) -g -fPIC -lncurses
 	g++ -shared -o $(SDL) $(SDL_SRC) -g -fPIC -lSDL2 -lSDL2_image -lSDL2_ttf
+	mv $(SDL) $(NCURSES) $(SFML) ../lib/
 	
 clean:
 	rm -f $(SFML_OBJ)
@@ -25,8 +26,8 @@ clean:
 	rm -f $(SDL_OBJ)
 
 fclean: clean
-	rm -f $(SFML)
-	rm -f $(NCURSES)
-	rm -f $(SDL)
+	rm -f ../lib/$(SFML)
+	rm -f ../lib/$(NCURSES)
+	rm -f ../lib/$(SDL)
 
 re : fclean all
