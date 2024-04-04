@@ -91,7 +91,7 @@ void Sfml::printText(Text *tet)
 void Sfml::printSprite(Sprite *slide)
 {
     if (mapTexture.find(slide->getPath()) == mapTexture.end()) {
-        mapTexture[slide->getPath()] = (sf::Texture*){};
+        mapTexture[slide->getPath()] = new sf::Texture;
         if (!mapTexture[slide->getPath()]->loadFromFile(slide->getPath()))
             throw "Texture doesn't exist";
     }
@@ -101,4 +101,9 @@ void Sfml::printSprite(Sprite *slide)
     sprite.setOrigin(0, 0);
     sprite.setRotation(slide->getAngle());
     window.draw(sprite);
+}
+
+void Sfml::displaying()
+{
+    window.display();
 }

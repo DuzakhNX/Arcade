@@ -7,7 +7,7 @@
 
 #ifndef TEXT_HPP
 #define TEXT_HPP
-#include "../Object/Include/IObjet.hpp"
+#include "../../Object/Include/IObjet.hpp"
 #include <string>
 
 namespace Arcade
