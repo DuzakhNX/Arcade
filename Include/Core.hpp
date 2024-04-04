@@ -7,13 +7,27 @@
 
 #ifndef CORE_HPP_
 #define CORE_HPP_
+#include <iostream>
+#include <algorithm>
+#include <filesystem>
+#include <string>
+#include <vector>
+#include "../Include/DLLoader.hpp"
+#include "../Include/Input.hpp"
+#include "../Graphic_lib/include/IDisplay.hpp"
 
 namespace Arcade {
     class Core {
         public:
-            Core();
+            Core(int, char **);
             ~Core();
         private:
+            int graphicCpt;
+            int gameCpt;
+            DLLoader<IDisplay> graphic;
+            std::string playerName;
+            std::vector<std::string> gameAvail;
+            std::vector<std::string> graphicAvail;
     };
 }
 

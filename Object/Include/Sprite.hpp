@@ -15,12 +15,31 @@ namespace Arcade
     class Sprite : public IObjet
     {
     public:
-        Sprite(std::string, Color, float, float, char, int rotation = 0);
+        Sprite(std::string path, Color sli_color, float x, float y, char sym, int rotat)
+        {
+            this->slide_path = path;
+            this->slide_angle = rotat;
+            this->slide_color = sli_color;
+            this->symbole = sym;
+            this->slide_position = std::make_pair(x, y);
+        }
         ~Sprite() override = default;
-        std::string getPath() const;
-        Color getColor() const;
-        int getAngle() const;
-        std::pair<float, float> getPosition() const;
+        std::string getPath() const
+        {
+            return this->slide_path;
+        }
+        Color getColor() const
+        {
+            return this->slide_color;
+        }
+        int getAngle() const
+        {
+            return this->slide_angle;
+        }
+        std::pair<float, float> getPosition() const
+        {
+            return this->slide_position;
+        }
         char symbole;
     private:
         std::pair<float, float> slide_position;
@@ -30,3 +49,7 @@ namespace Arcade
     };
 }
 #endif /* !SLIDE_HPP_ */
+
+
+
+

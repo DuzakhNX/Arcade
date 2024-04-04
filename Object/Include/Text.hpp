@@ -15,11 +15,25 @@ namespace Arcade
     class Text : public IObjet
     {
     public:
-        Text(std::string, Color, float, float);
+        Text(std::string txt, Color txt_color, float x, float y)
+        {
+            this->text = txt;
+            this->text_color = txt_color;
+            this->text_position = std::make_pair(x, y);
+        }
         ~Text() override = default;
-        std::string getText() const;
-        Color getColor() const;
-        std::pair<float, float> getPosition() const;
+        std::string getText() const
+        {
+            return this->text;
+        }
+        Color getColor() const
+        {
+            return this->text_color;
+        }
+        std::pair<float, float> getPosition() const
+        {
+            return this->text_position;
+        }
 
     private:
         std::string text;

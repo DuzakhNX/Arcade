@@ -5,13 +5,10 @@
 ** Main du programme arcade
 */
 
-#include "Input.hpp"
-#include "IGame.hpp"
-#include "IDisplay.hpp"
-#include "DLLoader.hpp"
-#include "Core.hpp"
+#include "./Include/Core.hpp"
+using namespace Arcade;
 
 int main(int ac, char **av)
 {
-
+    Core core(ac, av);
 }
