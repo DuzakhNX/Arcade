@@ -18,6 +18,7 @@ class Shootgame {
         ~Shootgame();
         void create_targets();
         void update();
+        void move_player(int direction);
 
     private:
         int width, height;

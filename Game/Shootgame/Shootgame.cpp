@@ -31,7 +31,7 @@ void shootgame:update()
     auto it = targets.begin();
     auto itb = bullets.begin();
     const int nb_targets = 5;
-    
+
     if (targets.size() < nb_targets)
         create_targets();
 
@@ -69,5 +69,14 @@ void shootgame:update()
             itb = bullets.erase(itb);
         else
             itb++;
+    }
+}
+
+void Shootgame::move_player(int direction)
+{
+    if (direction == 'l') {
+        if (position_x > 0) position_x--;
+    } else if (direction == 'r') {
+        if (position_x < width - 1) position_x++;
     }
 }
