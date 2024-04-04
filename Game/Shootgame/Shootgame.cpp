@@ -29,6 +29,7 @@ void Shootgame::create_targets()
 void shootgame:update()
 {
     auto it = targets.begin();
+    auto itb = bullets.begin();
 
     for (auto &target : targets) {
         target.second++;
