@@ -13,6 +13,7 @@ Shootgame::Shootgame(int w, int h)
     height = h;
     position_x = w / 2;
     position_y = h - 3;
+    Shootgame::create_targets();
 }
 
 Shootgame::~Shootgame()
