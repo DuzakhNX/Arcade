@@ -15,6 +15,8 @@
 #include "../Include/DLLoader.hpp"
 #include "../Include/Input.hpp"
 #include "../Graphic_lib/include/IDisplay.hpp"
+#include "../Game/include/IGame.hpp"
+#include "../Game/Snake/Snake.hpp"
 
 namespace Arcade {
     class Core {
@@ -25,6 +27,7 @@ namespace Arcade {
             int graphicCpt;
             int gameCpt;
             DLLoader<IDisplay> graphic;
+            DLLoader<IGame> game;
             std::string playerName;
             std::vector<std::string> gameAvail;
             std::vector<std::string> graphicAvail;

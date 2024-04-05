@@ -1,34 +1,34 @@
 /*
 ** EPITECH PROJECT, 2024
-** Shootgame.cpp
+** Solarfox.cpp
 ** File description:
-** Shootgame functions file
+** Solarfox functions file
 */
 
-#include "Shootgame.hpp"
+#include "Solarfox.hpp"
 #include <ncurses.h>
 
-Shootgame::Shootgame(int w, int h)
+Solarfox::Solarfox(int w, int h)
 {
     width = w;
     height = h;
     position_x = (h / 2);
     position_y = (w - 3);
-    Shootgame::create_targets();
+    Solarfox::create_targets();
 }
 
-Shootgame::~Shootgame()
+Solarfox::~Solarfox()
 {
 }
 
-void Shootgame::create_targets()
+void Solarfox::create_targets()
 {
     srand(time(NULL));
     for (int i = targets.size(); i < 10; i++)
         targets.push_back(std::make_pair(rand() % (height - 1), 0));
 }
 
-void Shootgame::update()
+void Solarfox::update()
 {
     auto it = targets.begin();
     auto itb = bullets.begin();
@@ -82,7 +82,7 @@ void Shootgame::update()
     }
 }
 
-void Shootgame::move_player(int direction)
+void Solarfox::move_player(int direction)
 {
     if (direction == 'l') {
         if (position_x > 0) position_x--;
@@ -91,34 +91,34 @@ void Shootgame::move_player(int direction)
     }
 }
 
-void Shootgame::make_shoot()
+void Solarfox::make_shoot()
 {
     bullets.push_back(std::make_pair(position_x, position_y));
 }
 
-void Shootgame::end_game()
+void Solarfox::end_game()
 {
     std::cout << "GAME OVER!" << std::endl;
     endwin();
     exit(0);
 }
 
-int Shootgame::getposition_x() const
+int Solarfox::getposition_x() const
 {
     return position_x;
 }
 
-int Shootgame::getposition_y() const
+int Solarfox::getposition_y() const
 {
     return position_y;
 }
 
-const std::vector<std::pair<int, int>> &Shootgame::gettargets() const
+const std::vector<std::pair<int, int>> &Solarfox::gettargets() const
 {
     return targets;
 }
 
-const std::vector<std::pair<int, int>> &Shootgame::getbullets() const
+const std::vector<std::pair<int, int>> &Solarfox::getbullets() const
 {
     return bullets;
 }

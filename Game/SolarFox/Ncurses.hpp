@@ -8,14 +8,14 @@
 #ifndef NCURSES_HPP_
 #define NCURSES_HPP_
 
-#include "Shootgame.hpp"
+#include "Solarfox.hpp"
 #include <ncurses.h>
 
 class Ncurses {
     public:
         Ncurses();
         ~Ncurses();
-        void ncurse_display(const Shootgame &shootgame);
+        void ncurse_display(const Solarfox &shootgame);
 
     private:
 };

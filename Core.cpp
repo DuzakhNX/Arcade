@@ -6,6 +6,7 @@
 */
 
 #include "./Include/Core.hpp"
+#include <thread>
 
 std::string possible_graphic_lib[] = {
     "./lib/arcade_ncurses.so",
@@ -43,18 +44,23 @@ Arcade::Core::Core(int ac, char **av)
         throw "This librairie doesn't exist";
     graphicCpt = std::distance(graphicAvail.begin(), std::find(graphicAvail.begin(), graphicAvail.end(), av[1]));
     graphic.getInstance(graphicAvail.at(graphicCpt));
-    Arcade::Text text("Hello, World!", Arcade::Color::White, 100.0f, 100.0f);
-    Arcade::Sprite slide("assets/texture/player.png", Arcade::Color::White, 500.0f, 500.0f, 'P', 0);
-    bool quit = false;
-    while (!quit)
-    {
-        Input input = graphic.getInstance()->getKey();
-        if (input == Arcade::Input::ESCAPE)
-            quit = true;
-        graphic.getInstance()->clear();
-        graphic.getInstance()->print(&text);
-        graphic.getInstance()->print(&slide);
-        graphic.getInstance()->displaying();
+    game.getInstance("./lib/arcade_snake.so");
+    while (true) {
+        auto input = graphic.getInstance()->getKey();
+        if (input == ESCAPE) {
+            break;
+        }
+        else {
+            //auto buffer = game.getInstance()->gameLoop(input);
+            // if (!buffer.empty()) {
+            //     graphic.getInstance()->clear();
+            //     for (auto &tile : buffer)
+            //         graphic.getInstance()->print(tile);
+            //     graphic.getInstance()->displaying();
+            // }
+        }
+        std::chrono::milliseconds sleepDuration(6);
+        std::this_thread::sleep_for(sleepDuration);
     }
 }
 

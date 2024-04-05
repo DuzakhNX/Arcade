@@ -5,7 +5,7 @@
 ** Main file
 */
 
-#include "Shootgame.hpp"
+#include "Solarfox.hpp"
 #include "Ncurses.hpp"
 #include <unistd.h>
 
@@ -15,7 +15,7 @@ int main()
     int height;
     Ncurses Play;
     getmaxyx(stdscr, width, height);
-    Shootgame shootgame(width, height);
+    Solarfox shootgame(width, height);
     int ch;
     while (true) {
         shootgame.update();

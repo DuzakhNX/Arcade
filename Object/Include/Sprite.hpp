@@ -28,6 +28,14 @@ namespace Arcade
         {
             return this->slide_path;
         }
+        void setPosition(float x, float y) {
+            slide_position.first = x;
+            slide_position.second = y;
+        }
+        void setAngle(int angle)
+        {
+            slide_angle = angle;
+        }
         Color getColor() const
         {
             return this->slide_color;
