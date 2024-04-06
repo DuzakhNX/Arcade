@@ -23,8 +23,8 @@ namespace Arcade
             SDL_Rect rect;
             SDL_Point point;
             SDL_Texture *texure;
-            texture() {}
-            ~texture() {}
+            texture() {};
+            ~texture() {};
     };
     class Sdl : public IDisplay
     {
@@ -42,7 +42,7 @@ namespace Arcade
         SDL_Window *window;
         SDL_Renderer *renderer;
         TTF_Font *font;
-        std::map<std::string, std::unique_ptr<texture>> mapTexture;
+        std::map<std::string, texture *> mapTexture;
     };
     extern "C" Sdl *entry_point();
 }

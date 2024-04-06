@@ -115,12 +115,12 @@ void Sdl::printSprite(Sprite *sprite)
 {
     if (mapTexture.find(sprite->getPath()) == mapTexture.end())
     {
-        std::unique_ptr<texture> text = std::make_unique<texture>();
+        texture *text = new texture;
         text->texure = IMG_LoadTexture(renderer, sprite->getPath().c_str()),
         SDL_QueryTexture(text->texure, NULL, NULL, &text->rect.w, &text->rect.h);
         text->point.x = text->rect.w / 2;
         text->point.y = text->rect.h / 2;
-        mapTexture[sprite->getPath()] = std::move(text);
+        mapTexture[sprite->getPath()] = text;
     }
     mapTexture[sprite->getPath()]->rect.x = sprite->getPosition().first;
     mapTexture[sprite->getPath()]->rect.y = sprite->getPosition().second;
@@ -130,7 +130,7 @@ void Sdl::printSprite(Sprite *sprite)
 // Fonction a revoir; n'affiche pas les textes
 void Sdl::printText(Text *tet)
 {
-    std::unique_ptr<texture> text = std::make_unique<texture>();
+    texture *text = new texture;
     SDL_Surface *surface = TTF_RenderText_Solid(font, tet->getText().c_str(), color[tet->getColor()]);
     text->texure = SDL_CreateTextureFromSurface(renderer, surface);
     SDL_QueryTexture(text->texure, NULL, NULL, &text->rect.w, &text->rect.h);

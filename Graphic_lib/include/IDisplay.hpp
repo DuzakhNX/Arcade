@@ -11,6 +11,7 @@
 #include "../../Object/Include/IObjet.hpp"
 #include "../../Object/Include/Text.hpp"
 #include "../../Object/Include/Sprite.hpp"
+#include <memory>
 #include "../../Error/Errors.hpp"
 
 namespace Arcade {

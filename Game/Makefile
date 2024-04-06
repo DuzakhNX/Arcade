@@ -5,8 +5,8 @@
 ## Makefile de generation des librairies partagées
 ##
 
-SNAKE_SRC	=	Snake/Snake.cpp
-SNAKE		=	arcade_snake.so
+SNAKE_SRC	=	Menu/Menu.cpp
+SNAKE		=	arcade_menu.so
 
 all:
 	g++ -shared -o $(SNAKE) $(SNAKE_SRC) -g -fPIC

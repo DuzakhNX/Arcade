@@ -53,10 +53,10 @@ namespace Arcade
             return this->slide_position;
         }
         char symbole;
+        std::string slide_path;
     private:
         std::pair<float, float> slide_position;
         Color slide_color;
-        std::string slide_path;
         int slide_angle;
     };
 }

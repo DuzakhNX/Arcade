@@ -91,7 +91,7 @@ void Ncurses::printSprite(Sprite *sprite)
 
     getmaxyx(stdscr, y, x);
     int text_x = round((sprite->getPosition().first * x) / 1000);
-    int text_y = round((sprite->getPosition().second * y) / 600);
+    int text_y = round((sprite->getPosition().second * y) / 800);
     if (has_colors() == true) {
         attron(COLOR_PAIR(sprite->getColor()));
         mvprintw(text_y, text_x, sym);
@@ -124,5 +124,5 @@ void Ncurses::displaying()
 
 extern "C" Ncurses *Arcade::entry_point()
 {
-    return new Arcade::Ncurses;
+    return new Ncurses;
 }

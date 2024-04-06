@@ -44,30 +44,40 @@ Arcade::Core::Core(int ac, char **av)
         throw Errors("La librairie n'existe pas!");
     graphicCpt = std::distance(graphicAvail.begin(), std::find(graphicAvail.begin(), graphicAvail.end(), av[1]));
     graphic.getInstance(graphicAvail.at(graphicCpt));
+    displayMenu();
     // game.getInstance("./lib/arcade_snake.so");
-    Arcade::Text text("Hello, World!", Arcade::Color::Blanc, 100.0f, 100.0f);
-    Arcade::Sprite slide("./assets/texture/snakeHead.png", Arcade::Color::Blanc, 500.0f, 500.0f, 'P', 0);
-    while (true)
-    {
-        auto input = graphic.getInstance()->getKey();
-        if (input == ESCAPE)
-        {
-            break;
-        }
-        else if (input == PREV_GRAPH)
-            prevGraph();
-        else if (input == NEXT_GRAPH)
-            nextGraph();
-        else
-        {
-            graphic.getInstance()->clear();
-            graphic.getInstance()->print(&text);
-            graphic.getInstance()->print(&slide);
-            graphic.getInstance()->displaying();
-        }
-        std::chrono::milliseconds sleepDuration(6);
-        std::this_thread::sleep_for(sleepDuration);
-    }
+    // while (true)
+    // {
+    //     auto input = graphic.getInstance()->getKey();
+    //     if (input == ESCAPE || input == EXIT)
+    //     {
+    //         break;
+    //     }
+    //     else if (input == MENU)
+    //         ;
+    //     else if (input == RESTART)
+    //         ;
+    //     else if (input == PREV_GAME)
+    //         prevGame();
+    //     else if (input == NEXT_GAME)
+    //         nextGame();
+    //     else if (input == PREV_GRAPH)
+    //         prevGraph();
+    //     else if (input == NEXT_GRAPH)
+    //         nextGraph();
+    //     else
+    //     {
+    //         auto buffer = game.getInstance()->gameLoop(input);
+    //         if (!buffer.empty()) {
+    //             graphic.getInstance()->clear();
+    //             for (auto &tile : buffer)
+    //                 graphic.getInstance()->print(std::move(tile));
+    //             graphic.getInstance()->displaying();
+    //         }
+    //     }
+    //     std::chrono::milliseconds sleepDuration(6);
+    //     std::this_thread::sleep_for(sleepDuration);
+    // }
     graphic.freeInstance();
     game.freeInstance();
 }
@@ -90,4 +100,48 @@ void Core::nextGraph()
     if (graphicCpt >= graphicAvail.size())
         graphicCpt = 0;
     graphic.getInstance(graphicAvail[graphicCpt]);
+}
+
+void Core::prevGame()
+{
+    gameCpt--;
+    if (gameCpt < 0)
+        gameCpt = static_cast<int>(gameAvail.size()) - 1;
+    game.getInstance(gameAvail[gameCpt]);
+}
+
+void Core::nextGame()
+{
+    gameCpt++;
+    if (gameCpt >= gameAvail.size())
+        gameCpt = 0;
+    game.getInstance(gameAvail[gameCpt]);
+}
+
+int Core::displayMenu()
+{
+    game.getInstance("./lib/arcade_menu.so");
+    while (true) {
+        auto menu_input = graphic.getInstance()->getKey();
+        if (menu_input == ESCAPE)
+            return 1;
+        else if (menu_input == ENTER) {
+            // auto index = game.getInstance()->cpt;
+            // game.getInstance(gameAvail[index]);
+            // return 0;
+        }
+        else if (menu_input == PREV_GRAPH)
+            prevGraph();
+        else if (menu_input == NEXT_GRAPH)
+            nextGraph();
+        else {
+            auto buffer = game.getInstance()->gameLoop(menu_input);
+            if (!buffer.empty()) {
+                graphic.getInstance()->clear();
+                for (auto &tile : buffer)
+                    graphic.getInstance()->print(tile);
+                graphic.getInstance()->displaying();
+            }
+        }
+    }
 }

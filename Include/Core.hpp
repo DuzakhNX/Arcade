@@ -33,6 +33,9 @@ namespace Arcade {
             std::vector<std::string> graphicAvail;
             void prevGraph();
             void nextGraph();
+            void prevGame();
+            void nextGame();
+            int displayMenu();
     };
 }
 

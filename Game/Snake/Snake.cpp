@@ -19,7 +19,7 @@ Snake::Snake()
     dirX = -1;
     dirY = 0;
     angle = 90;
-    std::ifstream stream{"../../assets/map/Snake/map.txt"};
+    std::ifstream stream{"./assets/map/Snake/map.txt"};
     std::string content{
         std::istreambuf_iterator<char>(stream),
         {}};
@@ -38,15 +38,15 @@ Snake::Snake()
         }
         else if (c == snakeBody)
         {
-            snake.push_back(new Sprite("../../assets/texture/snakeBody.png", White, x, y, 'X', angle));
+            snake.push_back(new Sprite("./assets/texture/snakeBody.png", Blanc, x, y, 'X', angle));
         }
         else if (c == mur)
         {
-            murs.push_back(new Sprite("../../assets/texture/mur.png", White, x, y, '#', angle));
+            murs.push_back(new Sprite("./assets/texture/mur.png", Blanc, x, y, '#', angle));
         }
         else if (c == snakeHead)
         {
-            snake.push_back(new Sprite("../../assets/texture/snakeHead.png", White, x, y, 'O', angle));
+            snake.push_back(new Sprite("./assets/texture/snakeHead.png", Blanc, x, y, 'O', angle));
             X = x;
             Y = y;
         }
@@ -59,24 +59,25 @@ int getRandomNumber()
 {
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis (0, 19 * 19);
-    return dis(gen);
+    std::uniform_int_distribution<> dis(0, 19*10);
+    int i = dis(gen);
+    return i;
 }
 
 void Snake::create_target()
 {
-    int x = 0;
+    int x = getRandomNumber();
     while (map[x] != ' ')
     {
         x = getRandomNumber();
     }
-    // int y = 0;
+    int y = 0;
     // while (map[x + y * map.size()] != '\n' && y < map.size() / map.find('\n'))
     // {
     //     if (map[x + y * map.size()] == 'X')
     //     {
     //         map[x + y * map.size()] = 'P';
-    //         apple.push_back(new Sprite("../../assets/Snake/apple.png", White, x, y, 'P', angle));
+    //         apple.push_back(new Sprite("./assets/Snake/apple.png", Blanc, x, y, 'P', angle));
     //     }
     //     y++;
     // }
@@ -105,7 +106,7 @@ int Snake::collision()
             }
             i += 1;
         }
-        snake.push_back(new Sprite("../../assets/Snake/snakeBody.png", White, 0, 0, 'X', angle));
+        snake.push_back(new Sprite("./assets/Snake/snakeBody.png", Blanc, 0, 0, 'X', angle));
         create_target();
     } else {
         auto tailPos = snake[snake.size() - 1]->getPosition();
@@ -159,8 +160,8 @@ std::vector<IObjet *> Snake::gameLoop(Input input)
         default:
             break;
     }
-    int ret = collision();
-    return (returnAsset(ret));
+    //int ret = collision();
+    return (returnAsset(0));
 }
 
 std::vector<IObjet *> Snake::returnAsset(int ret)
