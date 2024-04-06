@@ -9,21 +9,22 @@
 #include <cmath>
 using namespace Arcade;
 
-extern "C" Ncurses *Arcade::entry_point()
-{
-    return new Arcade::Ncurses;
-}
-
 Ncurses::Ncurses()
 {
     initscr();
     noecho();
-    keypad(stdscr, TRUE);
+    keypad(stdscr, 1);
     nodelay(stdscr, true);
-    curs_set(FALSE);
+    curs_set(0);
     start_color();
+    init_pair(0, COLOR_BLACK, COLOR_BLACK);
     init_pair(1, COLOR_WHITE, COLOR_BLACK);
-    init_pair(2, COLOR_GREEN, COLOR_BLACK);
+    init_pair(2, COLOR_RED, COLOR_BLACK);
+    init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+    init_pair(4, COLOR_GREEN, COLOR_BLACK);
+    init_pair(5, COLOR_BLUE, COLOR_BLACK);
+    init_pair(6, COLOR_MAGENTA, COLOR_BLACK);
+    init_pair(7, COLOR_CYAN, COLOR_BLACK);
 }
 
 Ncurses::~Ncurses()
@@ -75,12 +76,12 @@ void Ncurses::printSprite(Sprite *sprite)
     int y, x;
 
     getmaxyx(stdscr, y, x);
-    int text_x = round(sprite->getPosition().first * x) / 1000;
-    int text_y = round(sprite->getPosition().second * y) / 600;
+    int text_x = round((sprite->getPosition().first * x) / 1000);
+    int text_y = round((sprite->getPosition().second * y) / 600);
     if (has_colors() == true) {
-        attron(COLOR_PAIR(2));
+        attron(COLOR_PAIR(sprite->getColor()));
         mvprintw(text_y, text_x, sym);
-        attroff(COLOR_PAIR(2));
+        attroff(COLOR_PAIR(sprite->getColor()));
     } else {
         mvprintw(text_y, text_x, sym);
     }
@@ -92,11 +93,11 @@ void Ncurses::printText(Text *tet)
 
     getmaxyx(stdscr, y, x);
     int text_x = round(tet->getPosition().first * x) / 1000;
-    int text_y = round(tet->getPosition().second * y) / 600;
+    int text_y = round(tet->getPosition().second * y) / 800;
     if (has_colors() == true) {
-        attron(COLOR_PAIR(2));
+        attron(COLOR_PAIR(tet->getColor()));
         mvprintw(text_y, text_x, tet->getText().c_str());
-        attroff(COLOR_PAIR(2));
+        attroff(COLOR_PAIR(tet->getColor()));
     } else {
         mvprintw(text_y, text_x, tet->getText().c_str());
     }
@@ -105,4 +106,9 @@ void Ncurses::printText(Text *tet)
 void Ncurses::displaying()
 {
     wrefresh(stdscr);
+}
+
+extern "C" Ncurses *Arcade::entry_point()
+{
+    return new Arcade::Ncurses;
 }

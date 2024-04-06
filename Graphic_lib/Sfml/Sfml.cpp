@@ -8,6 +8,17 @@
 #include "../../Graphic_lib/Sfml/Sfml.hpp"
 using namespace Arcade;
 
+std::map<Arcade::Color, sf::Color> color{
+    {Arcade::Color::Noir, sf::Color::Black},
+    {Arcade::Color::Blanc, sf::Color::White},
+    {Arcade::Color::Rouge, sf::Color::Red},
+    {Arcade::Color::Jaune, sf::Color::Yellow},
+    {Arcade::Color::Vert, sf::Color::Green},
+    {Arcade::Color::Bleu, sf::Color::Blue},
+    {Arcade::Color::Magenta, sf::Color::Magenta},
+    {Arcade::Color::Cyan, sf::Color::Cyan},
+};
+
 extern "C" Sfml *Arcade::entry_point()
 {
     return new Sfml;
@@ -18,8 +29,8 @@ Sfml::Sfml()
     window.create(sf::VideoMode(1000, 800), "MyArcade");
     window.setKeyRepeatEnabled(true);
     window.setFramerateLimit(60);
-    if (!font.loadFromFile("assets/font/ARCADE_N.TTF"))
-        throw "Fail loading font";
+    if (!font.loadFromFile("./assets/font/ARCADE_N.TTF"))
+        throw Errors("Impossible de mettre a jour la font");
 }
 
 Sfml::~Sfml()
@@ -57,6 +68,10 @@ Input Sfml::getKey()
                 return SPACE;
             else if (event.key.code == sf::Keyboard::Enter)
                 return ENTER;
+            else if (event.key.code == sf::Keyboard::A)
+                return PREV_GRAPH;
+            else if (event.key.code == sf::Keyboard::Z)
+                return NEXT_GRAPH;
         }
     }
     return input;
@@ -69,36 +84,37 @@ void Sfml::clear()
 
 void Sfml::print(IObjet *objet)
 {
-    if (dynamic_cast<Text*>(objet) != nullptr)
-        printText(dynamic_cast<Text*>(objet));
-    else if (dynamic_cast<Sprite*>(objet) != nullptr)
-        printSprite(dynamic_cast<Sprite*>(objet));
+    if (dynamic_cast<Text *>(objet) != nullptr)
+        printText(dynamic_cast<Text *>(objet));
+    else if (dynamic_cast<Sprite *>(objet) != nullptr)
+        printSprite(dynamic_cast<Sprite *>(objet));
 }
 
 void Sfml::printText(Text *tet)
 {
-    sf::Text text {};
+    sf::Text text{};
 
-    text.setCharacterSize(25);
+    text.setCharacterSize(15);
     text.setString(tet->getText());
     text.setPosition(tet->getPosition().first,
-                    tet->getPosition().second);
+                     tet->getPosition().second);
     text.setFont(this->font);
-    text.setFillColor(sf::Color::Yellow);
+    text.setFillColor(color[tet->getColor()]);
     window.draw(text);
 }
 
 void Sfml::printSprite(Sprite *slide)
 {
-    if (mapTexture.find(slide->getPath()) == mapTexture.end()) {
-        mapTexture[slide->getPath()] = new sf::Texture;
+    if (mapTexture.find(slide->getPath()) == mapTexture.end())
+    {
+        mapTexture[slide->getPath()] = std::make_unique<sf::Texture>();
         if (!mapTexture[slide->getPath()]->loadFromFile(slide->getPath()))
-            throw "Texture doesn't exist";
+            throw Errors("Impossible de loader l'image");
     }
     sf::Sprite sprite(*mapTexture[slide->getPath()]);
-    sprite.setPosition((slide->getPosition().first),
-                        (slide->getPosition().second));
-    sprite.setOrigin(0, 0);
+    sprite.setPosition((slide->getPosition().first * 37.5),
+                       (slide->getPosition().second * 37.5));
+    sprite.setOrigin(12.5, 12.5);
     sprite.setRotation(slide->getAngle());
     window.draw(sprite);
 }

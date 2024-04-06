@@ -12,9 +12,20 @@
 #include <map>
 #include <SDL2/SDL.h>
 #include "../include/IDisplay.hpp"
+#include <memory>
 
 namespace Arcade
 {
+    class texture
+    {
+        private:
+        public:
+            SDL_Rect rect;
+            SDL_Point point;
+            SDL_Texture *texure;
+            texture() {}
+            ~texture() {}
+    };
     class Sdl : public IDisplay
     {
     public:
@@ -31,13 +42,7 @@ namespace Arcade
         SDL_Window *window;
         SDL_Renderer *renderer;
         TTF_Font *font;
-        struct texture
-        {
-            SDL_Rect rect;
-            SDL_Point point;
-            SDL_Texture *texure;
-        };
-        std::map<std::string, texture *> mapTexture;
+        std::map<std::string, std::unique_ptr<texture>> mapTexture;
     };
     extern "C" Sdl *entry_point();
 }

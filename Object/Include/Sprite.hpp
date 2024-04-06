@@ -15,7 +15,7 @@ namespace Arcade
     class Sprite : public IObjet
     {
     public:
-        Sprite(std::string path, Color sli_color, float x, float y, char sym, int rotat)
+        Sprite(std::string path, Color sli_color = Blanc, float x = 0, float y = 0, char sym = '.', int rotat = 0)
         {
             this->slide_path = path;
             this->slide_angle = rotat;
@@ -24,10 +24,6 @@ namespace Arcade
             this->slide_position = std::make_pair(x, y);
         }
         ~Sprite() override = default;
-        std::string getPath() const
-        {
-            return this->slide_path;
-        }
         void setPosition(float x, float y) {
             slide_position.first = x;
             slide_position.second = y;
@@ -35,6 +31,14 @@ namespace Arcade
         void setAngle(int angle)
         {
             slide_angle = angle;
+        }
+        void setColor(Color col)
+        {
+            slide_color = col;
+        }
+        std::string getPath() const
+        {
+            return this->slide_path;
         }
         Color getColor() const
         {

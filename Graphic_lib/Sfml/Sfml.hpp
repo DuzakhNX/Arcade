@@ -11,6 +11,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include <memory>
 #include <map>
 
 namespace Arcade
@@ -30,7 +31,7 @@ namespace Arcade
     private:
         sf::RenderWindow window {};
         sf::Font font {};
-        std::map<std::string, sf::Texture *> mapTexture;
+        std::map<std::string, std::unique_ptr<sf::Texture>> mapTexture;
     };
     extern "C" Sfml *entry_point();
 }

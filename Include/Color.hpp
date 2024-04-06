@@ -10,7 +10,14 @@
 
 namespace Arcade {
     enum Color {
-        White
+        Noir,
+        Blanc,
+        Rouge,
+        Jaune,
+        Vert,
+        Bleu,
+        Magenta,
+        Cyan
     };
 }
 

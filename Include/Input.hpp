@@ -17,6 +17,8 @@ namespace Arcade {
         ESCAPE,
         SPACE,
         ENTER,
+        NEXT_GRAPH,
+        PREV_GRAPH,
         NONE
     };
 }
