@@ -16,12 +16,11 @@ namespace Arcade
     class Errors : public std::exception
     {
     public:
-        Errors::Errors(const std::string &msg) noexcept
+        Errors(const std::string &msg) noexcept
         {
             message = msg;
         }
-
-        const char *Errors::what(void) const noexcept
+        const char *what(void) const noexcept
         {
             return message.data();
         }
@@ -31,4 +30,4 @@ namespace Arcade
     };
 }
 
-#endif /* !ERRORS_HPP_ */ !
+#endif /* !ERRORS_HPP_ */
