@@ -19,6 +19,11 @@ namespace Arcade {
         ENTER,
         NEXT_GRAPH,
         PREV_GRAPH,
+        PREV_GAME,
+        NEXT_GAME,
+        RESTART,
+        MENU,
+        EXIT,
         NONE
     };
 }

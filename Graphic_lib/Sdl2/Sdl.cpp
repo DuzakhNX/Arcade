@@ -83,6 +83,16 @@ Input Sdl::getKey()
                 return PREV_GRAPH;
             else if (event.key.keysym.sym == SDLK_z)
                 return NEXT_GRAPH;
+            else if (event.key.keysym.sym == SDLK_q)
+                return PREV_GAME;
+            else if (event.key.keysym.sym == SDLK_d)
+                return NEXT_GAME;
+            else if (event.key.keysym.sym == SDLK_m)
+                return MENU;
+            else if (event.key.keysym.sym == SDLK_r)
+                return RESTART;
+            else if (event.key.keysym.sym == SDLK_f)
+                return EXIT;
         }
     }
     return input;

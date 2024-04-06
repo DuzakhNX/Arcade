@@ -72,6 +72,16 @@ Input Sfml::getKey()
                 return PREV_GRAPH;
             else if (event.key.code == sf::Keyboard::Z)
                 return NEXT_GRAPH;
+            else if (event.key.code == sf::Keyboard::Q)
+                return PREV_GAME;
+            else if (event.key.code == sf::Keyboard::D)
+                return NEXT_GAME;
+            else if (event.key.code == sf::Keyboard::M)
+                return MENU;
+            else if (event.key.code == sf::Keyboard::R)
+                return RESTART;
+            else if (event.key.code == sf::Keyboard::F)
+                return EXIT;
         }
     }
     return input;

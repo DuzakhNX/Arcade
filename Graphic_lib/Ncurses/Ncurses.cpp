@@ -61,6 +61,16 @@ Input Ncurses::getKey()
             return PREV_GRAPH;
         else if (c == 'z')
             return NEXT_GRAPH;
+        else if (c == 'q')
+            return PREV_GAME;
+        else if (c == 'd')
+            return NEXT_GAME;
+        else if (c == 'm')
+            return MENU;
+        else if (c == 'r')
+            return RESTART;
+        else if (C == 'f')
+            return EXIT;
         c = getch();
     }
     return input;
