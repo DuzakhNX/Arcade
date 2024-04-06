@@ -69,7 +69,7 @@ Input Ncurses::getKey()
             return MENU;
         else if (c == 'r')
             return RESTART;
-        else if (C == 'f')
+        else if (c == 'f')
             return EXIT;
         c = getch();
     }
