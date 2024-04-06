@@ -9,6 +9,8 @@
 #define DLLOADER_HPP_
 #include <string>
 #include <dlfcn.h>
+#include <ncurses.h>
+#include "../Error/Errors.hpp"
 
 namespace Arcade {
     template<typename T>
@@ -28,10 +30,10 @@ namespace Arcade {
                 freeInstance();
                 handle = dlopen(path.c_str(), RTLD_LAZY);
                 if (!handle)
-                    throw "Non";
+                    throw Errors("Impossible d'ouvrir la libriairie");
                 void *sym = dlsym(handle, "entry_point");
                 if (!sym)
-                    throw "Non";
+                    throw Errors("Impossible d'ouvrir la librairie");
                 lib = reinterpret_cast<T *(*)()>(sym)();
                 return lib;
             }
@@ -41,6 +43,7 @@ namespace Arcade {
             }
             void freeInstance()
             {
+                endwin();
                 delete lib;
                 lib = nullptr;
                 if (handle)

@@ -35,11 +35,11 @@ Sdl::Sdl()
                               1000, 800, SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE);
     if (window == NULL)
         throw Errors("Impossible de créer une fenêtre");
-    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+    renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == NULL)
         throw Errors("Impossible de créer une renderer");
     TTF_Init();
-    font = TTF_OpenFont("assets/ARCADE_N.TTF", 30);
+    font = TTF_OpenFont("./assets/font/ARCADE_N.TTF", 15);
     if (font == NULL)
         throw Errors("Impossible d'initialiser la font");
 }
@@ -79,6 +79,10 @@ Input Sdl::getKey()
                 return SPACE;
             else if (event.key.keysym.sym == SDLK_RETURN)
                 return ENTER;
+            else if (event.key.keysym.sym == SDLK_a)
+                return PREV_GRAPH;
+            else if (event.key.keysym.sym == SDLK_z)
+                return NEXT_GRAPH;
         }
     }
     return input;

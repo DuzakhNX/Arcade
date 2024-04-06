@@ -112,8 +112,8 @@ void Sfml::printSprite(Sprite *slide)
             throw Errors("Impossible de loader l'image");
     }
     sf::Sprite sprite(*mapTexture[slide->getPath()]);
-    sprite.setPosition((slide->getPosition().first * 37.5),
-                       (slide->getPosition().second * 37.5));
+    sprite.setPosition((slide->getPosition().first),
+                       (slide->getPosition().second));
     sprite.setOrigin(12.5, 12.5);
     sprite.setRotation(slide->getAngle());
     window.draw(sprite);

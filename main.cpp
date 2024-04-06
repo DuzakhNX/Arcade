@@ -13,5 +13,9 @@ int main(int ac, char **av)
     try {
         Core core(ac, av);
     }
-    catch (...) {}
+    catch (const Errors &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
+    return 0;
 }

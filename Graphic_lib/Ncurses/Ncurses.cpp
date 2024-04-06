@@ -57,6 +57,10 @@ Input Ncurses::getKey()
             return SPACE;
         else if (c == 10)
             return ENTER;
+        else if (c == 'a')
+            return PREV_GRAPH;
+        else if (c == 'z')
+            return NEXT_GRAPH;
         c = getch();
     }
     return input;
