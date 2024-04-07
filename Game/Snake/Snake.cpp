@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2024
-** Epitech OOP Module
+** Snake.cpp
 ** File description:
-** Classe de gestion du jeu Snake
+** Snake function file
 */
 
 #include "Snake.hpp"
@@ -40,23 +40,13 @@ void Snake::loadMap(const std::string &filename)
     while (std::getline(file, line)) {
         for (int col = 0; col < line.size(); col++) {
             map[row][col] = line[col];
-            if (map[row][col] == 'S') {
+            if (map[row][col] == 'S')
                 snake.push_back(std::make_pair(col, row));
-            }
         }
         row++;
     }
+    generateFood();
     file.close();
-}
-
-void Snake::printMap()
-{
-    std::cout << height << std::endl;
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++)
-            std::cout << map[y][x] << " ";
-        std::cout << std::endl;
-    }
 }
 
 void Snake::generateFood()
@@ -88,6 +78,7 @@ void Snake::manage_food()
 
     if (map[head_y][head_x] == 'F') {
         snake.push_back(std::make_pair(head_x, head_y));
+        map[head_y][head_x] = ' ';
         generateFood();
     }
 }
@@ -105,17 +96,28 @@ void Snake::move()
         head_x--;
     if (direction == Direction::RIGHT)
         head_x++;
-
-    if (head_x < 0 || head_x >= width)
-        head_x = 0;
-    if (head_y < 0 || head_y >= height)
-        head_y = 0;
+    manage_food();
     
     for (size_t i = snake.size() - 1; i > 0; i--)
         snake[i] = snake[i - 1];
 
     snake.front().first = head_x;
     snake.front().second = head_y;
+}
+
+bool Snake::GameOver() const
+{
+    int head_x = snake.front().first;
+    int head_y = snake.front().second;
+    if (head_x < 1 || head_x >= width - 1)
+        return true;
+    if (head_y < 1 || head_y >= height - 1)
+        return true;
+    for (size_t i = 1; i < snake.size(); i++)
+        if (snake[i].first == head_x && snake[i].second == head_y)
+            return true;
+
+    return false;
 }
 
 int Snake::getWidth() const
@@ -131,4 +133,9 @@ int Snake::getHeight() const
 char Snake::getMapElement(int x, int y) const
 {
     return map[y][x];
+}
+
+const std::vector<std::pair<int, int>> &Snake::getSnake() const
+{
+    return snake;
 }

@@ -30,14 +30,15 @@ class Snake {
         Snake(const std::string &filename);
         ~Snake();
         void loadMap(const std::string &filename);
-        void printMap();
         void generateFood();
         void setDirection(Direction dir);
         void manage_food();
         void move();
+        bool GameOver() const;
         int getWidth() const;
         int getHeight() const;
         char getMapElement(int x, int y) const;
+        const std::vector<std::pair<int, int>> &getSnake() const;
 
     private:
         int width, height;
