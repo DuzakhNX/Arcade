@@ -42,17 +42,16 @@ Arcade::Core::Core(int ac, char **av)
         throw Errors("La librairie n'existe pas!");
     graphicCpt = std::distance(graphicAvail.begin(), std::find(graphicAvail.begin(), graphicAvail.end(), av[1]));
     graphic.getInstance(graphicAvail.at(graphicCpt));
-    //displayMenu();
-    game.getInstance("./lib/arcade_snake.so");
+    displayMenu();
     while (true)
     {
-        auto input = graphic.getInstance()->getKey();
+       auto input = graphic.getInstance()->getKey();
         if (input == ESCAPE || input == EXIT)
         {
             break;
         }
         else if (input == MENU)
-            ;
+            displayMenu();
         else if (input == RESTART)
             ;
         else if (input == PREV_GAME)
@@ -127,8 +126,8 @@ int Core::displayMenu()
             return 1;
         else if (input == ENTER) {
             auto index = game.getInstance()->getCpt();
-            std::cout << gameAvail[index];
-            game.getInstance(gameAvail[index]);
+            ind = index;
+            game.getInstance(possible_game[ind]);
             return 0;
         }
         else if (input == PREV_GRAPH)

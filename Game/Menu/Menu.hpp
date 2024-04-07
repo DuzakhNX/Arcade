@@ -30,7 +30,7 @@ namespace Arcade
     public:
         Menu();
         ~Menu() override = default;
-        int getCpt() override {return cpt;}
+        int getCpt() override;
         void reset() override {return;};
         std::vector<std::shared_ptr<IObjet>> gameLoop(Input) override;
     private:
@@ -43,7 +43,7 @@ namespace Arcade
         std::shared_ptr<Text> exit;
         std::vector<std::string> gameAvail{};
         Input input;
-        int cpt;
+        int cpt = 0;
     };
     extern "C" Menu *entry_point();
 }

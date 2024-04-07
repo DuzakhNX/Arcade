@@ -48,23 +48,25 @@ Menu::Menu()
             }
         }
     }
-    title = std::make_shared<Text> ("Menu", Cyan, 500, 10);
-    mainLogo = std::make_shared<Sprite> ("./assets/texture/arcadeLogo.png", Magenta, 400, 20, 'L');
-    logo = std::make_shared<Sprite> (logoMap[gameAvail[0]], Blanc, 330, 170, 'L');
-    enter = std::make_shared<Text> ("Veuillez choisir un jeu et ENTER!", Vert, 300, 550);
-    exit = std::make_shared<Text> ("Pour quitter c'est F ou ESCP ;)", Rouge, 300, 600);
+    title = std::make_shared<Text>("Menu", Cyan, 500, 10);
+    mainLogo = std::make_shared<Sprite>("./assets/texture/arcadeLogo.png", Magenta, 400, 20, 'L');
+    logo = std::make_shared<Sprite>(logoMap[gameAvail[0]], Blanc, 330, 170, 'L');
+    enter = std::make_shared<Text>("Veuillez choisir un jeu et ENTER!", Vert, 300, 550);
+    exit = std::make_shared<Text>("Pour quitter c'est F ou ESCP ;)", Rouge, 300, 600);
 }
 
 std::vector<std::shared_ptr<IObjet>> Menu::gameLoop(Input event)
 {
     std::vector<std::shared_ptr<IObjet>> buf{};
-    if (event == LEFT or event == UP) {
+    if (event == LEFT or event == UP)
+    {
         cpt--;
         if (cpt < 0)
             cpt = static_cast<int>(texts.size()) - 1;
         logo->slide_path = logoMap[gameAvail[cpt]];
     }
-    else if (event == RIGHT or event == DOWN) {
+    else if (event == RIGHT or event == DOWN)
+    {
         cpt++;
         if (cpt >= static_cast<int>(texts.size()))
             cpt = 0;
@@ -77,4 +79,9 @@ std::vector<std::shared_ptr<IObjet>> Menu::gameLoop(Input event)
     buf.push_back(enter);
     buf.push_back(exit);
     return buf;
+}
+
+int Menu::getCpt()
+{
+    return cpt;
 }

@@ -26,6 +26,7 @@ namespace Arcade {
         private:
             int graphicCpt;
             int gameCpt;
+            int ind;
             DLLoader<IDisplay> graphic;
             DLLoader<IGame> game;
             std::string playerName;

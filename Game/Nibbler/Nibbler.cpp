@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2024
-** Epitech OOP Module
+** Nibbler.cpp
 ** File description:
-** Fonction de gestion de la classe nibbler
+** Nibbler function file
 */
 
 #include "./Nibbler.hpp"
