@@ -15,15 +15,11 @@ std::string possible_graphic_lib[] = {
 
 std::string possible_game[] = {
     "./lib/arcade_nibbler.so",
-    "./lib/arcade_pacman.so",
-    "./lib/arcade_snake.so",
-    "./lib/arcade_solarfox.so"};
+    "./lib/arcade_snake.so"};
 
 std::map<std::string, std::string> logoMap = {
     {"./lib/arcade_nibbler.so", "./assets/texture/nibblerLogo.png"},
-    {"./lib/arcade_pacman.so", "./assets/texture/pacmanLogo.png"},
-    {"./lib/arcade_snake.so", "./assets/texture/snakeLogo.png"},
-    {"./lib/arcade_solarfox.so", "./assets/texture/solarfoxLogo.png"}};
+    {"./lib/arcade_snake.so", "./assets/texture/snakeLogo.png"}};
 
 extern "C" Menu *Arcade::entry_point()
 {

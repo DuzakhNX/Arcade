@@ -151,7 +151,7 @@ std::vector<std::shared_ptr<IObjet>> Snake::gameLoop(Input input)
     setDirection(input);
     move();
     for (size_t i = snake.size() - 1; i > 0; i--) {
-        buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeBody.png", Vert, snake[i].x * 30, snake[i].y * 30, 'X', 0));
+        buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeHead.png", Vert, snake[i].x * 30, snake[i].y * 30, 'X', 0));
     }
     int x = 0;
     int y = 0;
@@ -163,7 +163,7 @@ std::vector<std::shared_ptr<IObjet>> Snake::gameLoop(Input input)
             if (c == '#')
                 buf.push_back(std::make_shared<Sprite>("./assets/texture/mur.png", Jaune, x * 30, y * 30, '#', 0));
             if (c == 'S')
-                buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeHead.png", Jaune, x * 30, y * 30, 'A', 0));
+                buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeBody.png", Jaune, x * 30, y * 30, 'A', 0));
             if (c == 'F')
                 buf.push_back(std::make_shared<Sprite>("./assets/texture/apple.png", Jaune, x * 30, y * 30, 'F', 0));
             x++;

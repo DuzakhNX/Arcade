@@ -16,9 +16,7 @@ std::string possible_graphic_lib[] = {
 
 std::string possible_game[] = {
     "./lib/arcade_nibbler.so",
-    "./lib/arcade_pacman.so",
-    "./lib/arcade_snake.so",
-    "./lib/arcade_solarfox.so"};
+    "./lib/arcade_snake.so"};
 
 Arcade::Core::Core(int ac, char **av)
 {
@@ -65,6 +63,8 @@ Arcade::Core::Core(int ac, char **av)
             prevGraph();
         else if (input == NEXT_GRAPH)
             nextGraph();
+        else if (input == MENU)
+            displayMenu();
         else
         {
             auto buffer = game.getInstance()->gameLoop(input);
@@ -127,6 +127,7 @@ int Core::displayMenu()
             return 1;
         else if (input == ENTER) {
             auto index = game.getInstance()->getCpt();
+            std::cout << gameAvail[index];
             game.getInstance(gameAvail[index]);
             return 0;
         }
