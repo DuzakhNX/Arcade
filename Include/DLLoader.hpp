@@ -10,6 +10,7 @@
 #include <string>
 #include <dlfcn.h>
 #include <ncurses.h>
+#include <memory>
 #include "../Error/Errors.hpp"
 
 namespace Arcade {

@@ -30,6 +30,7 @@ namespace Arcade
     public:
         Menu();
         ~Menu() override = default;
+        int getCpt() override {return cpt;}
         void reset() override {return;};
         std::vector<std::shared_ptr<IObjet>> gameLoop(Input) override;
     private:

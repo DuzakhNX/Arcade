@@ -19,11 +19,8 @@ all:
 	g++ -shared -o $(NCURSES) $(NCURSES_SRC) -g -fPIC -lncurses
 	g++ -shared -o $(SDL) $(SDL_SRC) -g -fPIC -lSDL2 -lSDL2_image -lSDL2_ttf
 	mv $(SDL) $(NCURSES) $(SFML) ../lib/
-	
+
 clean:
-	rm -f $(SFML_OBJ)
-	rm -f $(NCURSES_OBJ)
-	rm -f $(SDL_OBJ)
 
 fclean: clean
 	rm -f ../lib/$(SFML)

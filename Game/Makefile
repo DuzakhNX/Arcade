@@ -5,14 +5,22 @@
 ## Makefile de generation des librairies partagées
 ##
 
-SNAKE_SRC	=	Menu/Menu.cpp
-SNAKE		=	arcade_menu.so
+SNAKE_SRC	=	Snake/Snake.cpp
+SNAKE		=	arcade_snake.so
+
+NIBBLER_SRC	=	Nibbler/Nibbler.cpp
+NIBBLER		=	arcade_nibbler.so
 
 all:
 	g++ -shared -o $(SNAKE) $(SNAKE_SRC) -g -fPIC
 	mv $(SNAKE) ../lib/
+	g++ -shared -o $(NIBBLER) $(NIBBLER_SRC) -g -fPIC
+	mv $(NIBBLER) ../lib/
 
-fclean:
+clean:
+
+fclean: clean
 	rm -f ../lib/$(SNAKE)
+	rm -f ../lib/$(NIBBLER)
 
 re : fclean all

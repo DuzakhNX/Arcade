@@ -122,20 +122,20 @@ int Core::displayMenu()
 {
     game.getInstance("./lib/arcade_menu.so");
     while (true) {
-        auto menu_input = graphic.getInstance()->getKey();
-        if (menu_input == ESCAPE)
+        auto input = graphic.getInstance()->getKey();
+        if (input == ESCAPE || input == EXIT)
             return 1;
-        else if (menu_input == ENTER) {
-            // auto index = game.getInstance()->cpt;
-            // game.getInstance(gameAvail[index]);
-            // return 0;
+        else if (input == ENTER) {
+            auto index = game.getInstance()->getCpt();
+            game.getInstance(gameAvail[index]);
+            return 0;
         }
-        else if (menu_input == PREV_GRAPH)
+        else if (input == PREV_GRAPH)
             prevGraph();
-        else if (menu_input == NEXT_GRAPH)
+        else if (input == NEXT_GRAPH)
             nextGraph();
         else {
-            auto buffer = game.getInstance()->gameLoop(menu_input);
+            auto buffer = game.getInstance()->gameLoop(input);
             if (!buffer.empty()) {
                 graphic.getInstance()->clear();
                 for (auto &tile : buffer)

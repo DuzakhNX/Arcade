@@ -17,6 +17,7 @@ namespace Arcade {
             virtual ~IGame() = default;
             virtual std::vector<std::shared_ptr<IObjet>> gameLoop(Input) = 0;
             virtual void reset() = 0;
+            virtual int getCpt() = 0;
         private:
     };
 }
