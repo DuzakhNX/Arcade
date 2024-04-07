@@ -139,7 +139,7 @@ int Core::displayMenu()
             if (!buffer.empty()) {
                 graphic.getInstance()->clear();
                 for (auto &tile : buffer)
-                    graphic.getInstance()->print(tile);
+                    graphic.getInstance()->print(std::move(tile));
                 graphic.getInstance()->displaying();
             }
         }

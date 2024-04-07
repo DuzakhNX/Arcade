@@ -33,6 +33,7 @@ extern "C" Menu *Arcade::entry_point()
 Menu::Menu()
 {
     cpt = 0;
+    input = NONE;
     for (const auto &entry : std::filesystem::directory_iterator("./lib"))
     {
         int i = 0;
@@ -41,41 +42,37 @@ Menu::Menu()
             if (entry.path() == game)
             {
                 i++;
-                gameAvail.emplace_back(game);
+                gameAvail.push_back(game);
                 std::string entier(game);
                 auto name = entier.substr(13);
                 name.pop_back();
                 name.pop_back();
                 name.pop_back();
-                texts.push_back(new Text("> " + name, Jaune, 400, 210 + i * 20));
+                texts.push_back(std::make_shared<Text>("> " + name, (Color)i, 400, 450 + i * 20));
             }
         }
     }
-    title = new Text("Menu", Cyan, 500, 1);
-    mainLogo = new Sprite("./assets/texture/arcadeLogo.png", Cyan, 500, 20, 'L');
-    logo = new Sprite(logoMap[gameAvail[0]], Blanc, 400, 50, 'L');
-    enter = new Text("Veuillez choisir un jeu et ENTER!", Blanc, 350, 400);
-    exit = new Text("Pour quitter c'est F ou ESCP ;)", Blanc, 350, 600);
+    title = std::make_shared<Text> ("Menu", Cyan, 500, 10);
+    mainLogo = std::make_shared<Sprite> ("./assets/texture/arcadeLogo.png", Magenta, 400, 20, 'L');
+    logo = std::make_shared<Sprite> (logoMap[gameAvail[0]], Blanc, 330, 170, 'L');
+    enter = std::make_shared<Text> ("Veuillez choisir un jeu et ENTER!", Vert, 300, 550);
+    exit = std::make_shared<Text> ("Pour quitter c'est F ou ESCP ;)", Rouge, 300, 600);
 }
 
-std::vector<IObjet *> Menu::gameLoop(Input ev)
+std::vector<std::shared_ptr<IObjet>> Menu::gameLoop(Input event)
 {
-    if (ev != NONE)
-        input = ev;
-    std::vector<IObjet *> buf{};
-    if (input == LEFT or input == UP) {
+    std::vector<std::shared_ptr<IObjet>> buf{};
+    if (event == LEFT or event == UP) {
         cpt--;
         if (cpt < 0)
             cpt = static_cast<int>(texts.size()) - 1;
         logo->slide_path = logoMap[gameAvail[cpt]];
-        input = NONE;
     }
-    else if (input == RIGHT or input == DOWN) {
+    else if (event == RIGHT or event == DOWN) {
         cpt++;
         if (cpt >= static_cast<int>(texts.size()))
             cpt = 0;
         logo->slide_path = logoMap[gameAvail[cpt]];
-        input = NONE;
     }
     buf.push_back(texts[cpt]);
     buf.push_back(mainLogo);

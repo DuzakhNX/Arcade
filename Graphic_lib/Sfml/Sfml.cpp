@@ -92,18 +92,17 @@ void Sfml::clear()
     window.clear(sf::Color::Black);
 }
 
-void Sfml::print(IObjet *objet)
+void Sfml::print(std::shared_ptr<IObjet> objet)
 {
-    if (dynamic_cast<Text *>(objet) != nullptr)
-        printText(dynamic_cast<Text *>(objet));
-    else if (dynamic_cast<Sprite *>(objet) != nullptr)
-        printSprite(dynamic_cast<Sprite *>(objet));
+    if (dynamic_cast<Text *>(objet.get()) != nullptr)
+        printText(dynamic_cast<Text *>(objet.get()));
+    else if (dynamic_cast<Sprite *>(objet.get()) != nullptr)
+        printSprite(dynamic_cast<Sprite *>(objet.get()));
 }
 
 void Sfml::printText(Text *tet)
 {
     sf::Text text{};
-
     text.setCharacterSize(15);
     text.setString(tet->getText());
     text.setPosition(tet->getPosition().first,
@@ -117,7 +116,7 @@ void Sfml::printSprite(Sprite *slide)
 {
     if (mapTexture.find(slide->getPath()) == mapTexture.end())
     {
-        mapTexture[slide->getPath()] = std::make_unique<sf::Texture>();
+        mapTexture[slide->getPath()] = std::make_shared<sf::Texture>();
         if (!mapTexture[slide->getPath()]->loadFromFile(slide->getPath()))
             throw Errors("Impossible de loader l'image");
     }

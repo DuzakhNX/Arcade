@@ -31,15 +31,15 @@ namespace Arcade
         Menu();
         ~Menu() override = default;
         void reset() override {return;};
-        std::vector<IObjet *> gameLoop(Input) override;
+        std::vector<std::shared_ptr<IObjet>> gameLoop(Input) override;
     private:
-        Sprite *mainLogo;
-        Sprite *logo;
-        Sprite *menuSprite;
-        std::vector<Text *> texts;
-        Text *title;
-        Text *enter;
-        Text *exit;
+        std::shared_ptr<Sprite> mainLogo;
+        std::shared_ptr<Sprite> logo;
+        std::shared_ptr<Sprite> menuSprite;
+        std::vector<std::shared_ptr<Text> > texts;
+        std::shared_ptr<Text> title;
+        std::shared_ptr<Text> enter;
+        std::shared_ptr<Text> exit;
         std::vector<std::string> gameAvail{};
         Input input;
         int cpt;

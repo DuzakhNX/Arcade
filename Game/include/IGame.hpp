@@ -9,11 +9,13 @@
 #define IGAME_HPP_
 #include "../../Include/Input.hpp"
 #include "../../Object/Include/IObjet.hpp"
+#include <memory>
+
 namespace Arcade {
     class IGame {
         public:
             virtual ~IGame() = default;
-            virtual std::vector<IObjet *> gameLoop(Input) = 0;
+            virtual std::vector<std::shared_ptr<IObjet>> gameLoop(Input) = 0;
             virtual void reset() = 0;
         private:
     };

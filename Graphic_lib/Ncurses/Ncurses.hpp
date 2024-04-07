@@ -21,7 +21,7 @@ namespace Arcade
         ~Ncurses();
         Input getKey();
         void clear();
-        void print(IObjet *);
+        void print(std::shared_ptr<IObjet>);
         void printText(Text *);
         void printSprite(Sprite *);
         void displaying();

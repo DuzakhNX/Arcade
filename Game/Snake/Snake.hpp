@@ -1,12 +1,13 @@
 /*
 ** EPITECH PROJECT, 2024
-** Epitech OOOP Module
+** Epitech OOP Module
 ** File description:
-** Classe de gestion de la librairie de jeu Snake
+** Classe de gestion du jeu snake
 */
 
 #ifndef SNAKE_HPP_
 #define SNAKE_HPP_
+
 #include <iostream>
 #include <algorithm>
 #include <cstdlib>
@@ -18,41 +19,31 @@
 #include "../../Object/Include/IObjet.hpp"
 #include "../../Object/Include/Sprite.hpp"
 
-namespace Arcade
-{
-    class Snake : public IGame
-    {
+class Snake {
     public:
-        Snake();
-        ~Snake() override = default;
-        void reset() override {return;};
-        std::vector<IObjet *> gameLoop(Input) override;
+        enum class Direction {
+            UP,
+            DOWN,
+            LEFT,
+            RIGHT
+        };
+        Snake(const std::string &filename);
+        ~Snake();
+        void loadMap(const std::string &filename);
+        void printMap();
+        void generateFood();
+        void setDirection(Direction dir);
+        void manage_food();
+        void move();
+        int getWidth() const;
+        int getHeight() const;
+        char getMapElement(int x, int y) const;
 
-    protected:
     private:
-        int X;
-        int Y;
-        int dirX;
-        int dirY;
-        int angle;
-        Input inp{NONE};
-        bool gameOver;
-        std::vector<Sprite *> murs;
-        std::vector<Sprite *> snake;
-        std::vector<Sprite *> apple;
-        std::string map;
-        int lenghtLine;
-        int nbrLine;
-        const char snakeHead = 'O';
-        const char snakeBody = 'X';
-        const char mur = '#';
-        const char pomme = 'P';
-        int collision();
-        void create_target();
-        std::vector<IObjet *> returnAsset(int ret = 0);
-        std::vector<IObjet *> displayOver();
-    };
-    extern "C" Snake *entry_point();
-}
+        int width, height;
+        Direction direction;
+        std::vector<std::vector<char>> map;
+        std::vector<std::pair<int, int>> snake;
+};
 
 #endif /* !SNAKE_HPP_ */

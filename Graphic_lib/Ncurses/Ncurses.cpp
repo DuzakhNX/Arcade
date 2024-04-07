@@ -76,12 +76,12 @@ Input Ncurses::getKey()
     return input;
 }
 
-void Ncurses::print(IObjet *objet)
+void Ncurses::print(std::shared_ptr<IObjet> objet)
 {
-    if (dynamic_cast<Text *>(objet) != nullptr)
-        printText(dynamic_cast<Text *>(objet));
-    else if (dynamic_cast<Sprite *>(objet) != nullptr)
-        printSprite(dynamic_cast<Sprite *>(objet));
+    if (dynamic_cast<Text *>(objet.get()) != nullptr)
+        printText(dynamic_cast<Text *>(objet.get()));
+    else if (dynamic_cast<Sprite *>(objet.get()) != nullptr)
+        printSprite(dynamic_cast<Sprite *>(objet.get()));
 }
 
 void Ncurses::printSprite(Sprite *sprite)

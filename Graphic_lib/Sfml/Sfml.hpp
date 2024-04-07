@@ -23,7 +23,7 @@ namespace Arcade
         ~Sfml();
         Input getKey();
         void clear();
-        void print(IObjet *);
+        void print(std::shared_ptr<IObjet>);
         void printText(Text *);
         void printSprite(Sprite *);
         void displaying();
@@ -31,7 +31,7 @@ namespace Arcade
     private:
         sf::RenderWindow window {};
         sf::Font font {};
-        std::map<std::string, std::unique_ptr<sf::Texture>> mapTexture;
+        std::map<std::string, std::shared_ptr<sf::Texture>> mapTexture;
     };
     extern "C" Sfml *entry_point();
 }
