@@ -44,40 +44,40 @@ Arcade::Core::Core(int ac, char **av)
         throw Errors("La librairie n'existe pas!");
     graphicCpt = std::distance(graphicAvail.begin(), std::find(graphicAvail.begin(), graphicAvail.end(), av[1]));
     graphic.getInstance(graphicAvail.at(graphicCpt));
-    displayMenu();
-    // game.getInstance("./lib/arcade_snake.so");
-    // while (true)
-    // {
-    //     auto input = graphic.getInstance()->getKey();
-    //     if (input == ESCAPE || input == EXIT)
-    //     {
-    //         break;
-    //     }
-    //     else if (input == MENU)
-    //         ;
-    //     else if (input == RESTART)
-    //         ;
-    //     else if (input == PREV_GAME)
-    //         prevGame();
-    //     else if (input == NEXT_GAME)
-    //         nextGame();
-    //     else if (input == PREV_GRAPH)
-    //         prevGraph();
-    //     else if (input == NEXT_GRAPH)
-    //         nextGraph();
-    //     else
-    //     {
-    //         auto buffer = game.getInstance()->gameLoop(input);
-    //         if (!buffer.empty()) {
-    //             graphic.getInstance()->clear();
-    //             for (auto &tile : buffer)
-    //                 graphic.getInstance()->print(std::move(tile));
-    //             graphic.getInstance()->displaying();
-    //         }
-    //     }
-    //     std::chrono::milliseconds sleepDuration(6);
-    //     std::this_thread::sleep_for(sleepDuration);
-    // }
+    //displayMenu();
+    game.getInstance("./lib/arcade_snake.so");
+    while (true)
+    {
+        auto input = graphic.getInstance()->getKey();
+        if (input == ESCAPE || input == EXIT)
+        {
+            break;
+        }
+        else if (input == MENU)
+            ;
+        else if (input == RESTART)
+            ;
+        else if (input == PREV_GAME)
+            prevGame();
+        else if (input == NEXT_GAME)
+            nextGame();
+        else if (input == PREV_GRAPH)
+            prevGraph();
+        else if (input == NEXT_GRAPH)
+            nextGraph();
+        else
+        {
+            auto buffer = game.getInstance()->gameLoop(input);
+            if (!buffer.empty()) {
+                graphic.getInstance()->clear();
+                for (auto &tile : buffer)
+                    graphic.getInstance()->print(std::move(tile));
+                graphic.getInstance()->displaying();
+            }
+        }
+        std::chrono::milliseconds sleepDuration(600);
+        std::this_thread::sleep_for(sleepDuration);
+    }
     graphic.freeInstance();
     game.freeInstance();
 }

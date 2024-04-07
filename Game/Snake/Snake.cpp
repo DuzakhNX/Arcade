@@ -5,11 +5,12 @@
 ** Snake function file
 */
 
-#include "Snake.hpp"
+#include "./Snake.hpp"
+using namespace Arcade;
 
-Snake::Snake(const std::string &filename)
+Snake::Snake()
 {
-    loadMap(filename);
+    loadMap("./assets/map/Snake/map.txt");
 }
 
 Snake::~Snake()
@@ -19,29 +20,30 @@ Snake::~Snake()
 void Snake::loadMap(const std::string &filename)
 {
     std::ifstream file(filename);
-    if (!file.is_open()) {
-        std::cerr << "The file has a problem" << std::endl;
-        exit(84);
+    if (!file.is_open())
+    {
+        throw Errors("The file has a problem");
     }
-
     std::string line;
     height = 0;
     width = 0;
-    while (std::getline(file, line)) {
+    while (std::getline(file, line))
+    {
         height++;
         if (line.size() > width)
             width = line.size();
     }
-
     map.resize(height, std::vector<char>(width, ' '));
     file.clear();
     file.seekg(0, std::ios::beg);
     int row = 0;
-    while (std::getline(file, line)) {
-        for (int col = 0; col < line.size(); col++) {
+    while (std::getline(file, line))
+    {
+        for (int col = 0; col < line.size(); col++)
+        {
             map[row][col] = line[col];
             if (map[row][col] == 'S')
-                snake.push_back(std::make_pair(col, row));
+                snake.push_back({col, row});
         }
         row++;
     }
@@ -52,69 +54,71 @@ void Snake::loadMap(const std::string &filename)
 void Snake::generateFood()
 {
     int food_x, food_y;
-    do {
-        food_x = rand() % (width - 2) + 1;
-        food_y = rand() % (height - 2) + 1;
+    do
+    {
+        food_x = rand() % (width - 2);
+        food_y = rand() % (height - 2);
     } while (map[food_y][food_x] != ' ');
     map[food_y][food_x] = 'F';
 }
 
-void Snake::setDirection(Direction dir)
+void Snake::setDirection(Input dir)
 {
-    if (dir == Direction::UP && direction != Direction::DOWN)
+    if (dir == UP && direction != DOWN)
         direction = dir;
-    if (dir == Direction::DOWN && direction != Direction::UP)
+    if (dir == DOWN && direction != UP)
         direction = dir;
-    if (dir == Direction::LEFT && direction != Direction::RIGHT)
+    if (dir == LEFT && direction != RIGHT)
         direction = dir;
-    if (dir == Direction::RIGHT && direction != Direction::LEFT)
+    if (dir == RIGHT && direction != LEFT)
         direction = dir;
 }
 
-void Snake::manage_food()
+void Snake::manage_food(int head_x, int head_y)
 {
-    int head_x = snake.front().first;
-    int head_y = snake.front().second;
-
-    if (map[head_y][head_x] == 'F') {
-        snake.push_back(std::make_pair(head_x, head_y));
+    if (map[head_y][head_x] == 'F')
+    {
         map[head_y][head_x] = ' ';
         generateFood();
+        snake.pop_back();
     }
 }
 
 void Snake::move()
 {
-    int head_x = snake.front().first;
-    int head_y = snake.front().second;
-
-    if (direction == Direction::UP)
-        head_y--;
-    if (direction == Direction::DOWN)
-        head_y++;
-    if (direction == Direction::LEFT)
-        head_x--;
-    if (direction == Direction::RIGHT)
-        head_x++;
-    manage_food();
-    
+    Point head = snake[0];
+    int head_x = snake.front().x;
+    int head_y = snake.front().y;
+    if (direction == UP)
+         head.y--;
+    if (direction == DOWN)
+        head.y++;
+    if (direction == LEFT)
+        head.x--;
+    if (direction == RIGHT)
+        head.x++;
+    if (head.x < 0 || head.x >= getWidth() || head.y < 0 || head.y >= getHeight() || map[head.y][head.x] == '#')
+    {
+        exit(0);
+    }
+    snake.insert(snake.begin(), head);
+    manage_food(head_x, head_y);
+    map[snake.front().x][snake.front().y] = ' ';
+    map[head_y][head_x] = 'S';
     for (size_t i = snake.size() - 1; i > 0; i--)
         snake[i] = snake[i - 1];
-
-    snake.front().first = head_x;
-    snake.front().second = head_y;
 }
 
 bool Snake::GameOver() const
 {
-    int head_x = snake.front().first;
-    int head_y = snake.front().second;
+    int head_x = snake.front().x;
+    int head_y = snake.front().y;
     if (head_x < 1 || head_x >= width - 1)
         return true;
     if (head_y < 1 || head_y >= height - 1)
         return true;
     for (size_t i = 1; i < snake.size(); i++)
-        if (snake[i].first == head_x && snake[i].second == head_y)
+        if (snake[i].x == head_x && snake[i].y == head_y)
             return true;
 
     return false;
@@ -132,10 +136,44 @@ int Snake::getHeight() const
 
 char Snake::getMapElement(int x, int y) const
 {
-    return map[y][x];
+    return map[x][y];
 }
 
-const std::vector<std::pair<int, int>> &Snake::getSnake() const
+const std::vector<Point> &Snake::getSnake() const
 {
     return snake;
+}
+
+std::vector<std::shared_ptr<IObjet>> Snake::gameLoop(Input input)
+{
+    int angle = 0;
+    std::vector<std::shared_ptr<IObjet>> buf;
+    setDirection(input);
+    move();
+    for (size_t i = snake.size() - 1; i > 0; i--) {
+        buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeBody.png", Vert, snake[i].x * 30, snake[i].y * 30, 'X', 0));
+    }
+    int x = 0;
+    int y = 0;
+    for (const auto& row : map) {
+        x = 0;
+        for (char c : row) {
+            if (c == 'F')
+                buf.push_back(std::make_shared<Sprite>("./assets/texture/apple.png", Jaune, x * 30, y * 30, 'F', 0));
+            if (c == '#')
+                buf.push_back(std::make_shared<Sprite>("./assets/texture/mur.png", Jaune, x * 30, y * 30, '#', 0));
+            if (c == 'S')
+                buf.push_back(std::make_shared<Sprite>("./assets/texture/snakeHead.png", Jaune, x * 30, y * 30, 'A', 0));
+            if (c == 'F')
+                buf.push_back(std::make_shared<Sprite>("./assets/texture/apple.png", Jaune, x * 30, y * 30, 'F', 0));
+            x++;
+        }
+        y++;
+    }
+    return buf;
+}
+
+extern "C" Snake *Arcade::entry_point()
+{
+    return new Snake;
 }

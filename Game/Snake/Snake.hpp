@@ -14,37 +14,43 @@
 #include <ctime>
 #include <vector>
 #include <sstream>
+#include <memory>
 #include <fstream>
 #include "../include/IGame.hpp"
 #include "../../Object/Include/IObjet.hpp"
+#include "../include/IGame.hpp"
+#include "../../Error/Errors.hpp"
 #include "../../Object/Include/Sprite.hpp"
 
-class Snake {
+namespace Arcade {
+    struct Point {
+        int x, y;
+    };
+    class Snake : public IGame
+    {
     public:
-        enum class Direction {
-            UP,
-            DOWN,
-            LEFT,
-            RIGHT
-        };
-        Snake(const std::string &filename);
+        Snake();
         ~Snake();
+        void reset() override {return;}
         void loadMap(const std::string &filename);
         void generateFood();
-        void setDirection(Direction dir);
-        void manage_food();
+        void setDirection(Input dir);
+        void manage_food(int x, int y);
         void move();
         bool GameOver() const;
         int getWidth() const;
         int getHeight() const;
+        int getCpt() {return -1;};
         char getMapElement(int x, int y) const;
-        const std::vector<std::pair<int, int>> &getSnake() const;
+        std::vector<std::shared_ptr<IObjet>> gameLoop(Input) override;
+        const std::vector<Point> &getSnake() const;
+        std::vector<std::vector<char>> map;
 
     private:
+        std::vector<Point> snake;
         int width, height;
-        Direction direction;
-        std::vector<std::vector<char>> map;
-        std::vector<std::pair<int, int>> snake;
-};
-
+        Input direction;
+    };
+    extern "C" Snake *entry_point();
+}
 #endif /* !SNAKE_HPP_ */
