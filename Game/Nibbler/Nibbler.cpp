@@ -47,7 +47,6 @@ void Nibbler::loadMap(const std::string &filename)
         }
         row++;
     }
-    generateFood();
     file.close();
 }
 
@@ -86,7 +85,7 @@ void Nibbler::manage_food(int head_x, int head_y)
 
 void Nibbler::move()
 {
-    Point head = snake[0];
+    Paint head = snake[0];
     int head_x = snake.front().x;
     int head_y = snake.front().y;
     if (direction == UP)
@@ -103,7 +102,7 @@ void Nibbler::move()
     }
     snake.insert(snake.begin(), head);
     manage_food(head_x, head_y);
-    map[snake.front().x][snake.front().y] = ' ';
+    map[snake.front().y][snake.front().x] = ' ';
     map[head_y][head_x] = 'S';
     for (size_t i = snake.size() - 1; i > 0; i--)
         snake[i] = snake[i - 1];
@@ -139,7 +138,7 @@ char Nibbler::getMapElement(int x, int y) const
     return map[x][y];
 }
 
-const std::vector<Point> &Nibbler::getNibbler() const
+const std::vector<Paint> &Nibbler::getNibbler() const
 {
     return snake;
 }

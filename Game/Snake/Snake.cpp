@@ -103,7 +103,7 @@ void Snake::move()
     }
     snake.insert(snake.begin(), head);
     manage_food(head_x, head_y);
-    map[snake.front().x][snake.front().y] = ' ';
+    map[snake.front().y][snake.front().x] = ' ';
     map[head_y][head_x] = 'S';
     for (size_t i = snake.size() - 1; i > 0; i--)
         snake[i] = snake[i - 1];

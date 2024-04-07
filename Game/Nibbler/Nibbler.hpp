@@ -23,7 +23,7 @@
 #include "../../Object/Include/Sprite.hpp"
 
 namespace Arcade {
-    struct Point {
+    struct Paint {
         int x, y;
     };
     class Nibbler : public IGame
@@ -43,11 +43,11 @@ namespace Arcade {
         int getCpt() {return -1;};
         char getMapElement(int x, int y) const;
         std::vector<std::shared_ptr<IObjet>> gameLoop(Input) override;
-        const std::vector<Point> &getNibbler() const;
+        const std::vector<Paint> &getNibbler() const;
         std::vector<std::vector<char>> map;
 
     private:
-        std::vector<Point> snake;
+        std::vector<Paint> snake;
         int width, height;
         Input direction;
     };
