@@ -252,32 +252,32 @@ int *Pacman::giveRandomdest()
     return k;
 }
 
-// int **convertToInt(std::string *map)
-// {
-//     int **serve = (int **)malloc(sizeof(int *) * 22);
-//     for (int i = 0; i < 22; i++)
-//         serve[i] = (int *)malloc(sizeof(int) * 67);
+int **convertToInt(std::string *map)
+{
+    int **serve = (int **)malloc(sizeof(int *) * 22);
+    for (int i = 0; i < 22; i++)
+        serve[i] = (int *)malloc(sizeof(int) * 67);
 
-//     for (int i = 0; i < 22; i++)
-//     {
-//         for (int j = 0; j < 67; j++)
-//         {
-//             if (map[i][j] != '#')
-//                 serve[i][j] = 0;
-//             else
-//                 serve[i][j] = 1;
-//         }
-//     }
-//     for (int i = 0; i < 22; i++)
-//     {
-//         for (int j = 0; j < 67; j++)
-//         {
-//             std::cout << serve[i][j];
-//         }
-//         std::cout << std::endl;
-//     }
-//     return serve;
-// }
+    for (int i = 0; i < 22; i++)
+    {
+        for (int j = 0; j < 67; j++)
+        {
+            if (map[i][j] != '#')
+                serve[i][j] = 0;
+            else
+                serve[i][j] = 1;
+        }
+    }
+    for (int i = 0; i < 22; i++)
+    {
+        for (int j = 0; j < 67; j++)
+        {
+            std::cout << serve[i][j];
+        }
+        std::cout << std::endl;
+    }
+    return serve;
+}
 
 // int where_g(std::string *map, int i, int j)
 // {
