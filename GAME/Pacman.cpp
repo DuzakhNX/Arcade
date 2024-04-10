@@ -65,19 +65,19 @@ Pacman::~Pacman()
 {
 }
 
-// std::string Pacman::loadMapFromFile(const std::string &file)
-// {
-//     std::ifstream reader(file);
-//     std::stringstream converter;
+std::string Pacman::loadMapFromFile(const std::string &file)
+{
+    std::ifstream reader(file);
+    std::stringstream converter;
 
-//     if (!file.empty())
-//     {
-//         converter << reader.rdbuf();
-//         reader.close();
-//         return converter.str();
-//     }
-//     return "";
-// }
+    if (!file.empty())
+    {
+        converter << reader.rdbuf();
+        reader.close();
+        return converter.str();
+    }
+    return "";
+}
 
 // std::string *Pacman::convertToMap(std::string str)
 // {
