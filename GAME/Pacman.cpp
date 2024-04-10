@@ -18,16 +18,16 @@ road_t *createnode(int *data)
     return node;
 }
 
-// size_t count_char_occur(std::string str, char c)
-// {
-//     int i = 0;
-//     size_t j = 0;
+size_t count_char_occur(std::string str, char c)
+{
+    int i = 0;
+    size_t j = 0;
 
-//     for (i = 0; i < str.length(); i++)
-//         if (str[i] == c)
-//             j++;
-//     return j;
-// }
+    for (i = 0; i < str.length(); i++)
+        if (str[i] == c)
+            j++;
+    return j;
+}
 
 // int *persoPosition(std::string *map, int len)
 // {
