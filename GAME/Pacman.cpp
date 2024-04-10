@@ -194,38 +194,38 @@ std::list<int *> Pacman::geGhostPositionInMap()
     return g_Pos;
 }
 
-// bool checker(int *pos, std::string *map)
-// {
-//     int i = pos[0], j = pos[1] - 6, k = i - 4, l = pos[1] + 6;
-//     if (k < 0)
-//         k = 0;
-//     if (j < 0)
-//         j = 0;
-//     if (l > 66)
-//         l = 66;
+bool checker(int *pos, std::string *map)
+{
+    int i = pos[0], j = pos[1] - 6, k = i - 4, l = pos[1] + 6;
+    if (k < 0)
+        k = 0;
+    if (j < 0)
+        j = 0;
+    if (l > 66)
+        l = 66;
 
-//     for (; i > k; i--)
-//     {
-//         for (; j < l; j++)
-//         {
-//             if (map[i][j] == 'P')
-//                 return true;
-//         }
-//     }
-//     k = i + 4;
-//     if (k > 21)
-//         k = 21;
-//     for (; i < k; i++)
-//         ;
-//     {
-//         for (; j < l; j++)
-//         {
-//             if (map[i][j] == 'P')
-//                 return true;
-//         }
-//     }
-//     return false;
-// }
+    for (; i > k; i--)
+    {
+        for (; j < l; j++)
+        {
+            if (map[i][j] == 'P')
+                return true;
+        }
+    }
+    k = i + 4;
+    if (k > 21)
+        k = 21;
+    for (; i < k; i++)
+        ;
+    {
+        for (; j < l; j++)
+        {
+            if (map[i][j] == 'P')
+                return true;
+        }
+    }
+    return false;
+}
 
 // int *randomK()
 // {
