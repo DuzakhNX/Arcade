@@ -118,19 +118,19 @@ int Pacman::posPY()
     return this->P_pos[1];
 }
 
-// bool timeStmp()
-// {
-//     clock_t i = 0;
-//     while (1)
-//     {
-//         if (clock() >= 300000 + i)
-//         {
-//             i = clock();
-//             break;
-//         }
-//     }
-//     return true;
-// }
+bool timeStmp()
+{
+    clock_t i = 0;
+    while (1)
+    {
+        if (clock() >= 300000 + i)
+        {
+            i = clock();
+            break;
+        }
+    }
+    return true;
+}
 
 // std::string *moveAlone(std::string *Map, int i, int j, int k)
 // {
