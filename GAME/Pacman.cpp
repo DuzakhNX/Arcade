@@ -173,26 +173,26 @@ void Pacman::setDirection(Direction direct)
         Map = moveAlone(Map, i, j, 0);
 }
 
-// std::list<int *> Pacman::geGhostPositionInMap()
-// {
-//     int i = 0, j = 0, *k = new int[2], l = 0;
-//     for (i = 0; i < len; i++)
-//     {
-//         for (j = 0; j < Map[i].length(); j++)
-//         {
-//             if (Map[i][j] == 'A')
-//             {
-//                 k[0] = i;
-//                 k[1] = j;
-//                 g_Pos.push_back(k);
-//                 di[l] = 0;
-//                 l++;
-//                 printf("%d ---- %d\n", i, j);
-//             }
-//         }
-//     }
-//     return g_Pos;
-// }
+std::list<int *> Pacman::geGhostPositionInMap()
+{
+    int i = 0, j = 0, *k = new int[2], l = 0;
+    for (i = 0; i < len; i++)
+    {
+        for (j = 0; j < Map[i].length(); j++)
+        {
+            if (Map[i][j] == 'A')
+            {
+                k[0] = i;
+                k[1] = j;
+                g_Pos.push_back(k);
+                di[l] = 0;
+                l++;
+                printf("%d ---- %d\n", i, j);
+            }
+        }
+    }
+    return g_Pos;
+}
 
 // bool checker(int *pos, std::string *map)
 // {
