@@ -79,24 +79,24 @@ std::string Pacman::loadMapFromFile(const std::string &file)
     return "";
 }
 
-// std::string *Pacman::convertToMap(std::string str)
-// {
-//     size_t size = count_char_occur(str, '\n');
-//     len = size;
-//     std::string *map = new std::string[size];
-//     std::string line;
-//     int i = 0;
+std::string *Pacman::convertToMap(std::string str)
+{
+    size_t size = count_char_occur(str, '\n');
+    len = size;
+    std::string *map = new std::string[size];
+    std::string line;
+    int i = 0;
 
-//     std::stringstream conservater;
-//     conservater << str;
+    std::stringstream conservater;
+    conservater << str;
 
-//     while (std::getline(conservater, line))
-//     {
-//         map[i] = line;
-//         i++;
-//     } // map[i + 1] = nullptr;
-//     return map;
-// }
+    while (std::getline(conservater, line))
+    {
+        map[i] = line;
+        i++;
+    } // map[i + 1] = nullptr;
+    return map;
+}
 
 // std::string *Pacman::getMap()
 // {
