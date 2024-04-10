@@ -227,30 +227,30 @@ bool checker(int *pos, std::string *map)
     return false;
 }
 
-// int *randomK()
-// {
-//     srand(time(0));
-//     int i = rand() % 21;
-//     int j = rand() % 66;
-//     int *k = new int[2];
-//     k[0] = i;
-//     k[1] = j;
-//     return k;
-// }
+int *randomK()
+{
+    srand(time(0));
+    int i = rand() % 21;
+    int j = rand() % 66;
+    int *k = new int[2];
+    k[0] = i;
+    k[1] = j;
+    return k;
+}
 
-// int *Pacman::giveRandomdest()
-// {
-//     int *k = randomK();
+int *Pacman::giveRandomdest()
+{
+    int *k = randomK();
 
-//     std::cout << "i = " << k[0] << "j = " << k[1] << std::endl;
-//     std::cout << Map[k[0]][k[1]] << std::endl;
-//     if (Map[k[0]][k[1]] != '.' && Map[k[0]][k[1]] != ' ')
-//         k = randomK();
-//     if (std::find(ghost_dest.begin(), ghost_dest.end(), k) != ghost_dest.end())
-//         k = randomK();
-//     ghost_dest.push_back(k);
-//     return k;
-// }
+    std::cout << "i = " << k[0] << "j = " << k[1] << std::endl;
+    std::cout << Map[k[0]][k[1]] << std::endl;
+    if (Map[k[0]][k[1]] != '.' && Map[k[0]][k[1]] != ' ')
+        k = randomK();
+    if (std::find(ghost_dest.begin(), ghost_dest.end(), k) != ghost_dest.end())
+        k = randomK();
+    ghost_dest.push_back(k);
+    return k;
+}
 
 // int **convertToInt(std::string *map)
 // {
