@@ -157,21 +157,21 @@ std::string *moveAlone(std::string *Map, int i, int j, int k)
     return Map;
 }
 
-// void Pacman::setDirection(Direction direct)
-// {
-//     int i = this->posPX(), j = this->posPY();
+void Pacman::setDirection(Direction direct)
+{
+    int i = this->posPX(), j = this->posPY();
 
-//     if (direct == UP)
-//         Map = moveAlone(Map, i, j, 1);
-//     if (direct == DOWN)
-//         Map = moveAlone(Map, i, j, 2);
-//     if (direct == RIGHT)
-//         Map = moveAlone(Map, i, j, 3);
-//     if (direct == LEFT)
-//         Map = moveAlone(Map, i, j, 4);
-//     if (direct == STABLE)
-//         Map = moveAlone(Map, i, j, 0);
-// }
+    if (direct == UP)
+        Map = moveAlone(Map, i, j, 1);
+    if (direct == DOWN)
+        Map = moveAlone(Map, i, j, 2);
+    if (direct == RIGHT)
+        Map = moveAlone(Map, i, j, 3);
+    if (direct == LEFT)
+        Map = moveAlone(Map, i, j, 4);
+    if (direct == STABLE)
+        Map = moveAlone(Map, i, j, 0);
+}
 
 // std::list<int *> Pacman::geGhostPositionInMap()
 // {
