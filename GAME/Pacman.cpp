@@ -279,42 +279,42 @@ int **convertToInt(std::string *map)
     return serve;
 }
 
-// int where_g(std::string *map, int i, int j)
-// {
-//     if (i - 1 <= 0 && map[i - 1][j] != '#') return 1;
-//     if (i + 1 < 22 && map[i + 1][j] != '#') return 2;
-//     if (j - 1 >= 0 && map[i][j - 1] != '#') return 3;
-//     if (j + 1 >= 67 && map[i][j + 1] != '#') return 4;
-//     return 1;
-// }
+int where_g(std::string *map, int i, int j)
+{
+    if (i - 1 <= 0 && map[i - 1][j] != '#') return 1;
+    if (i + 1 < 22 && map[i + 1][j] != '#') return 2;
+    if (j - 1 >= 0 && map[i][j - 1] != '#') return 3;
+    if (j + 1 >= 67 && map[i][j + 1] != '#') return 4;
+    return 1;
+}
 
-// std::string *findARoad(int *i, int *j, std::string *map, char prev, int direct)
-// {
-//     direct = where_g(map, *i, *j);
-//     std::cout << direct << std::endl;
-//     for (int k = 0; k < 22; k++)
-//         std::cout << map[k] << std::endl;
-//     if (*i - 1 >= 0 && map[*i - 1][*j] != '#' && direct == 1) {
-//         map[*i - 1][*j] = 'A'; map[*i][*j] = prev; *i--;
-//     }
-//     if (*i + 1 < 22 && map[*i + 1][*j] != '#' && direct == 2) {
-//         map[*i + 1][*j] = 'A'; map[*i][*j] = prev;
-//         *i++;
-//     }
-//     if (*j - 1 >= 0 && map[*i][*j - 1] != '#' && direct == 3) {
-//         map[*i][*j - 1] = 'A'; map[*i][*j] = prev;
-//         *j--;
-//     }
-//     if (*j + 1 >= 67 && map[*i][*j + 1] != '#' && direct == 4) {
-//         map[*i][*j + 1] = 'A';map[*i][*j] = prev;
-//         *j++;
-//     }
+std::string *findARoad(int *i, int *j, std::string *map, char prev, int direct)
+{
+    direct = where_g(map, *i, *j);
+    std::cout << direct << std::endl;
+    for (int k = 0; k < 22; k++)
+        std::cout << map[k] << std::endl;
+    if (*i - 1 >= 0 && map[*i - 1][*j] != '#' && direct == 1) {
+        map[*i - 1][*j] = 'A'; map[*i][*j] = prev; *i--;
+    }
+    if (*i + 1 < 22 && map[*i + 1][*j] != '#' && direct == 2) {
+        map[*i + 1][*j] = 'A'; map[*i][*j] = prev;
+        *i++;
+    }
+    if (*j - 1 >= 0 && map[*i][*j - 1] != '#' && direct == 3) {
+        map[*i][*j - 1] = 'A'; map[*i][*j] = prev;
+        *j--;
+    }
+    if (*j + 1 >= 67 && map[*i][*j + 1] != '#' && direct == 4) {
+        map[*i][*j + 1] = 'A';map[*i][*j] = prev;
+        *j++;
+    }
 
-//     for (int k = 0; k < 22; k++)
-//         std::cout << map[k] << std::endl;
+    for (int k = 0; k < 22; k++)
+        std::cout << map[k] << std::endl;
 
-//     return map;
-// }
+    return map;
+}
 
 
 // std::string *Pacman::findForAll()
