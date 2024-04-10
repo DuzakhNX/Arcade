@@ -132,30 +132,30 @@ bool timeStmp()
     return true;
 }
 
-// std::string *moveAlone(std::string *Map, int i, int j, int k)
-// {
-//     if (k == 1 && Map[i - 1][j] == '.' && timeStmp())
-//     {
-//         Map[i - 1][j] = 'P';
-//         Map[i][j] = ' ';
-//     }
-//     if (k == 2 && Map[i + 1][j] == '.' && timeStmp())
-//     {
-//         Map[i + 1][j] = 'P';
-//         Map[i][j] = ' ';
-//     }
-//     if (k == 3 || k == 0 && Map[i][j + 1] == '.' && timeStmp())
-//     {
-//         Map[i][j + 1] = 'P';
-//         Map[i][j] = ' ';
-//     }
-//     if (k == 4 && Map[i][j - 1] == '.' && timeStmp())
-//     {
-//         Map[i][j - 1] = 'P';
-//         Map[i][j] = ' ';
-//     }
-//     return Map;
-// }
+std::string *moveAlone(std::string *Map, int i, int j, int k)
+{
+    if (k == 1 && Map[i - 1][j] == '.' && timeStmp())
+    {
+        Map[i - 1][j] = 'P';
+        Map[i][j] = ' ';
+    }
+    if (k == 2 && Map[i + 1][j] == '.' && timeStmp())
+    {
+        Map[i + 1][j] = 'P';
+        Map[i][j] = ' ';
+    }
+    if (k == 3 || k == 0 && Map[i][j + 1] == '.' && timeStmp())
+    {
+        Map[i][j + 1] = 'P';
+        Map[i][j] = ' ';
+    }
+    if (k == 4 && Map[i][j - 1] == '.' && timeStmp())
+    {
+        Map[i][j - 1] = 'P';
+        Map[i][j] = ' ';
+    }
+    return Map;
+}
 
 // void Pacman::setDirection(Direction direct)
 // {
