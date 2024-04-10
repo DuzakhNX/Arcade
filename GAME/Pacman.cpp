@@ -29,41 +29,41 @@ size_t count_char_occur(std::string str, char c)
     return j;
 }
 
-// int *persoPosition(std::string *map, int len)
-// {
-//     int *position = new int[2];
-//     for (int i = 0; i < len; i++)
-//     {
-//         for (int j = 0; j < map[i].length(); j++)
-//         {
-//             if (map[i][j] == 'P')
-//             {
-//                 position[0] = i;
-//                 position[1] = j;
-//                 break;
-//             }
-//         }
-//     }
-//     return position;
-// }
+int *persoPosition(std::string *map, int len)
+{
+    int *position = new int[2];
+    for (int i = 0; i < len; i++)
+    {
+        for (int j = 0; j < map[i].length(); j++)
+        {
+            if (map[i][j] == 'P')
+            {
+                position[0] = i;
+                position[1] = j;
+                break;
+            }
+        }
+    }
+    return position;
+}
 
-// Pacman::Pacman(const std::string &file)
-// {
-//     di = (int *)malloc(sizeof(int) * 4);
-//     di[0] = 1;
-//     File = loadMapFromFile(file);
-//     std::cout << File << std::endl;
-//     Map = convertToMap(File);
-//     Map[13][33] = 'P';
-//     P_pos = persoPosition(Map, len);
-//     size_t j = count_char_occur(File, '\n');
-//     for (int i = 0; i < j; i++)
-//         std::cout << Map[i] << std::endl;
-// }
+Pacman::Pacman(const std::string &file)
+{
+    di = (int *)malloc(sizeof(int) * 4);
+    di[0] = 1;
+    File = loadMapFromFile(file);
+    std::cout << File << std::endl;
+    Map = convertToMap(File);
+    Map[13][33] = 'P';
+    P_pos = persoPosition(Map, len);
+    size_t j = count_char_occur(File, '\n');
+    for (int i = 0; i < j; i++)
+        std::cout << Map[i] << std::endl;
+}
 
-// Pacman::~Pacman()
-// {
-// }
+Pacman::~Pacman()
+{
+}
 
 // std::string Pacman::loadMapFromFile(const std::string &file)
 // {
