@@ -98,25 +98,25 @@ std::string *Pacman::convertToMap(std::string str)
     return map;
 }
 
-// std::string *Pacman::getMap()
-// {
-//     return this->Map;
-// }
+std::string *Pacman::getMap()
+{
+    return this->Map;
+}
 
-// void Pacman::setMap(std::string *map)
-// {
-//     Map = map;
-// }
+void Pacman::setMap(std::string *map)
+{
+    Map = map;
+}
 
-// int Pacman::posPX()
-// {
-//     return P_pos[0];
-// }
+int Pacman::posPX()
+{
+    return P_pos[0];
+}
 
-// int Pacman::posPY()
-// {
-//     return this->P_pos[1];
-// }
+int Pacman::posPY()
+{
+    return this->P_pos[1];
+}
 
 // bool timeStmp()
 // {
